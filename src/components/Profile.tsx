@@ -3,10 +3,11 @@ import styles from "./Profile.module.css";
 
 const facts = [
   { field: "Based in", value: site.location },
-  { field: "Focus", value: "Frontend · Full-stack · AI tools" },
-  { field: "Domains", value: "Food · Events · Commerce · Sport · AI" },
-  { field: "Works in", value: "Next.js, React, TypeScript, Tailwind CSS · Node, Express, tRPC, Supabase, Postgres" },
-  { field: "Ships with", value: "GitHub · APIs · Supabase · Vercel" },
+  { field: "Currently", value: "Full-Stack & Mobile Developer, OpinionMarket" },
+  { field: "Focus", value: "Full-stack · Mobile · Frontend" },
+  { field: "Domains", value: "Prediction markets · Events · Food · Transit · Commerce · AI" },
+  { field: "Works in", value: "Next.js, React, React Native, Expo, TypeScript · Node, Express, Postgres, Supabase" },
+  { field: "Ships with", value: "GitHub · Vercel · EAS · App Store & Google Play" },
   { field: "Open to", value: site.openTo.join(" · ") },
 ];
 

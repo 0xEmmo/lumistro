@@ -7,11 +7,12 @@ import styles from "./Masthead.module.css";
 
 const sections = [
   { id: "top", index: "00", name: "Index" },
-  { id: "work", index: "01", name: "Work" },
-  { id: "approach", index: "02", name: "Approach" },
-  { id: "stack", index: "03", name: "Stack" },
-  { id: "profile", index: "04", name: "Profile" },
-  { id: "contact", index: "05", name: "Contact" },
+  { id: "experience", index: "01", name: "Experience" },
+  { id: "work", index: "02", name: "Work" },
+  { id: "approach", index: "03", name: "Approach" },
+  { id: "stack", index: "04", name: "Stack" },
+  { id: "profile", index: "05", name: "Profile" },
+  { id: "contact", index: "06", name: "Contact" },
 ];
 
 function LagosClock() {

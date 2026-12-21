@@ -8,7 +8,7 @@ export const projects: Project[] = [
     index: "01",
     name: "Lagos Live",
     tagline: "Event discovery, ticketing and door check-in for Lagos nightlife",
-    summary: "A Next.js and Supabase platform where guests find events and buy tickets, hosts create events and request payouts, and door staff check guests in by QR code — even when the venue's network drops.",
+    summary: "A live Next.js and Supabase platform where guests find events and buy tickets, hosts sell tickets, gift guest-list spots and request payouts, and door staff check guests in by QR code — even when the venue's network drops.",
     year: "2026",
     role: "Full-stack developer",
     category: "Events · Ticketing platform",
@@ -19,8 +19,10 @@ export const projects: Project[] = [
     brief: [
       "Guests browse, search, filter and map events, save the ones they like, and buy one of several ticket types through Paystack — with or without an account.",
       "Hosts go through verification, create and edit events, run promo codes, track sales and request payouts to a verified bank account.",
-      "Door staff scan QR tickets with the phone camera and can keep checking guests in offline, with scans synced when the connection returns.",
-      "Staff roles (support, finance, admin) get separate admin areas for moderation, host verification, orders, refunds, payouts and analytics.",
+      "Door staff scan QR tickets with the phone camera and can keep checking guests in offline, with scans synced when the connection returns. A group ticket such as a trio admits the right number of people.",
+      "Hosts gift complimentary guest-list tickets, each with its own QR code, without them showing up as orders or sales.",
+      "Staff roles (support, finance, admin) get separate admin areas for moderation, host verification, orders, refunds, payouts, curated trending events and analytics, including sign-ups and the path from visitor to buyer.",
+      "An event stays listed under Tonight and in search until it ends, not until it starts, so a party running from 9 PM to 5 AM is still visible while guests are at the door.",
     ],
     decisions: [
       {
@@ -38,11 +40,16 @@ export const projects: Project[] = [
         body: "Roles and permissions are enforced with Postgres row-level security and checked again in Next.js middleware for host and staff areas. Raw bank account numbers were removed from verification records, so payouts use only Paystack-verified accounts. A Node test suite covers RLS policies, refunds, payouts and webhook signatures.",
         tradeoff: "Policy changes need a migration and a test run instead of a quick UI tweak, but a bug in the interface cannot expose another user's orders or bank details.",
       },
+      {
+        title: "Gifts are guest-list tickets, not zero-naira orders",
+        body: "Gifted tickets used to be written as orders, so they leaked into hosts' sales pages, CSV exports and order counts. They now live in their own table, one row per admission with its own QR code and no payment fields. A single database function checks permission and reserves event and tier capacity in one transaction, and the check-in function admits a guest-list code once without touching orders.",
+        tradeoff: "Attendance now has to join two sources, orders and guest-list tickets, but money figures only ever count money.",
+      },
     ],
     outcomes: [
       { value: "Offline", label: "QR check-in that keeps working at the door and syncs when the network returns" },
       { value: "Webhook", label: "Paystack payments reconciled server-side, with refunds and payouts in a ledger" },
-      { value: "13", label: "automated test files covering RLS, payments, refunds and payouts" },
+      { value: "23", label: "automated test files covering RLS, payments, refunds, payouts, guest lists and ticket access" },
     ],
     limits: [
       "Offline check-in validates only against the downloaded manifest; the server stays authoritative once a device reconnects.",
@@ -142,8 +149,55 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "third-mainland",
+    slug: "board",
     index: "04",
+    name: "Board",
+    tagline: "Which bus to take in Lagos, where to board it and what to pay",
+    summary: "A free, map-first guide to Lagos public transport. Pick where you are and where you are going, and Board gives you the fastest, the cheapest and a genuinely different route across danfo, BRT, keke, the Blue and Red rail lines and LAGFERRY. Each route says where to board, what the conductor shouts and where to get down, with a fare range in naira.",
+    year: "2026",
+    role: "Full-stack developer",
+    category: "Transit · Route planner",
+    featured: true,
+    stack: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Leaflet / React Leaflet", "Postgres", "PGlite", "Framer Motion", "Tailwind CSS v4", "OpenStreetMap geocoding", "Vercel"],
+    links: { live: "https://board-lagos.vercel.app", note: "Private source repository; the app is live." },
+    image: { src: "/work/board.webp", width: 1440, height: 900, alt: "Board showing routes from Oshodi to CMS / Marina: a fastest danfo route, a cheapest BRT and walk route and a three-leg alternative, with the danfo line drawn on a map of Lagos and BRT, rail, ferry, park and keke points marked", caption: "Oshodi to CMS: fastest, cheapest and an alternative, each with fare range, time and transfers." },
+    problem: "Google Maps barely knows Lagos's danfos, korope and keke stands, and the useful knowledge — which park to stand at, what the conductor is calling, where to say “Owa o!” — lives in people's heads. Newcomers and visitors end up asking strangers or paying for a ride-hail they did not need. I wanted a guide that answers the questions people actually ask before a trip, on the phone they already have, without an account.",
+    brief: [
+      "Search a route between Mainland and Island hubs and get up to three options: fastest, cheapest and one that is actually different, not the same trip with a small change.",
+      "Use GPS or drop a pin for “where I am” and “where I'm going”; Board adds the walk, keke or bike ride to the nearest real boarding point.",
+      "Each step says where to board, what the conductor calls out, where to get down and the fare range, with notes for peak hours and rail timetables.",
+      "Filter by danfo, BRT, rail or ferry, browse 73 parks, stations, jetties and keke stands on the map, and submit new routes or confirm today's fare.",
+    ],
+    decisions: [
+      {
+        title: "Several searches, then pick routes that really differ",
+        body: "The route finder runs the same network through several cost functions — by time, by fare, by preferring rail and ferry, by preferring BRT, by street buses — then merges and de-duplicates the paths. It labels the fastest and the cheapest, and only shows an alternative that is meaningfully different. If you ask for a mode that does not cover a corridor, it says so instead of quietly ignoring you.",
+        tradeoff: "Running several searches costs more than one shortest path, but on a city-sized network it is still instant and the options are useful instead of near-duplicates.",
+      },
+      {
+        title: "Time-aware travel times and real timetables",
+        body: "Ride and wait times change with Lagos time of day and day of week: peak hours slow road legs, and the Red Line uses its published weekday and Saturday departures, so a train is only suggested if one is actually coming.",
+        tradeoff: "Timing comes from a model and published schedules rather than live vehicle positions, so it is an estimate, and the app says so.",
+      },
+      {
+        title: "One store, three ways to persist",
+        body: "With a Postgres URL the app stores stops, legs and fare reports in Postgres with checked-in SQL migrations. Locally it falls back to PGlite on disk. On a deployment with no database it serves the seeded Lagos network from memory, so the demo always works. Community writes are validated, length-limited and rate limited per visitor.",
+        tradeoff: "Without a database, new routes and fare confirmations only last for that server session — fine for a demo, not for a real community.",
+      },
+    ],
+    outcomes: [
+      { value: "73", label: "parks, BRT stations, rail stations, jetties and keke stands on the map" },
+      { value: "9", label: "ways to travel: danfo, BRT, korope, shuttle, keke, bike, walk, rail and ferry" },
+      { value: "No login", label: "free to use, with community fare confirmations" },
+    ],
+    limits: [
+      "Fares are estimates; confirm with the conductor or the Cowry validator before travelling.",
+      "Coverage is the main Mainland and Island corridors, not every street route in Lagos.",
+    ],
+  },
+  {
+    slug: "third-mainland",
+    index: "05",
     name: "Third Mainland",
     tagline: "A GPU-rendered night map of how Lagos moves through a day",
     summary: "An installable web app where 40,000 particles flow along Lagos’s real roads, BRT lanes, rail lines and ferry routes. Scrub the clock or switch to a Saturday or a rain day, and every corridor’s speed, journey time and timetable changes with it.",
@@ -190,7 +244,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ajo",
-    index: "05",
+    index: "06",
     name: "Ajo",
     tagline: "An offline-first ledger for ajo and esusu savings circles",
     summary: "An installable web app for the person who keeps the book in a savings circle: who has paid, who is short and whose turn it is to collect. It works at the market with no signal, and when two phones edit the same week while out of touch, it shows both versions instead of quietly losing one.",
@@ -237,7 +291,7 @@ export const projects: Project[] = [
   },
   {
     slug: "focus-lens",
-    index: "06",
+    index: "07",
     name: "Focus Lens",
     tagline: "See a page the way a keyboard does",
     summary: "A Chrome extension and an installable demo, built from one codebase, that numbers every tab stop on a page, draws the path between them and points at where keyboard and screen reader users get stuck — focus traps, unnamed controls, failing contrast and removed focus rings.",
@@ -284,7 +338,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ewa",
-    index: "07",
+    index: "08",
     name: "Ẹwà",
     tagline: "A Next.js skincare store for brown and deep skin",
     summary: "A storefront for five African skincare brands: browse eighteen products, build a routine with a short quiz, match a shade, and check out by card, transfer or pay on delivery — then follow the order from packing to the rider.",
@@ -331,7 +385,7 @@ export const projects: Project[] = [
   },
   {
     slug: "koko",
-    index: "08",
+    index: "09",
     name: "Kòkó",
     tagline: "Book the hands behind the work",
     summary: "A booking web app for independent photographers, barbers, braiders and makeup artists in Lagos and Abuja. Clients browse real portfolios, pick a time that is actually free and secure it with a deposit; creatives get a small studio dashboard for their week.",
@@ -378,7 +432,7 @@ export const projects: Project[] = [
   },
   {
     slug: "haze",
-    index: "09",
+    index: "10",
     name: "Haze",
     tagline: "A fragrance store built around the fact you can’t smell it online",
     summary: "A shop for a small, fictional Lagos fragrance and candle house. Instead of a grid and a buy button, it gives you ways in: a swipe quiz that matches scents with reasons, a scent wheel you can spin, side-by-side comparison, and a sample box whose cost comes back as credit on a full bottle.",
@@ -425,7 +479,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-news-surface",
-    index: "10",
+    index: "11",
     name: "AI News Surface",
     tagline: "Live headlines turned into short AI-written articles you can question",
     summary: "A Next.js app that pulls current headlines from NewsAPI, uses a Groq-hosted Llama model to expand one into a short article, and lets the reader ask follow-up questions about it.",
@@ -464,7 +518,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biras-place",
-    index: "11",
+    index: "12",
     name: "Bira’s Place",
     tagline: "A Nigerian kitchen and lounge, brought into one mobile-first site",
     summary: "A hospitality site that brings together a browsable menu and basket, lounge and event information, and table or party enquiries in one responsive flow.",
@@ -492,7 +546,7 @@ export const projects: Project[] = [
   },
   {
     slug: "retrospacer",
-    index: "12",
+    index: "13",
     name: "RETROSPACER",
     tagline: "A cosmic streetwear storefront prototype built without a framework",
     summary: "A single-page streetwear store written in plain HTML, CSS and JavaScript, with a catalogue, wishlist, cart, checkout flow, demo sign-in and an admin panel for products and coupons — all stored in the browser.",
@@ -520,7 +574,7 @@ export const projects: Project[] = [
   },
   {
     slug: "deans-cup",
-    index: "13",
+    index: "14",
     name: "Dean’s Cup FPL",
     tagline: "Fantasy football for a real university community",
     summary: "A fantasy football platform for a UNILAG competition, with squad management, scoring, leaderboards and an admin dashboard.",
@@ -547,7 +601,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lumistro-pitch",
-    index: "14",
+    index: "15",
     name: "Lumistro Restaurant Pitch",
     tagline: "A pitch site that makes a restaurant concept easy to remember",
     summary: "A focused presentation site for a restaurant concept, telling a clear visual story about the idea, the atmosphere and the opportunity.",
@@ -567,7 +621,7 @@ export const projects: Project[] = [
   },
   {
     slug: "signal-monitor",
-    index: "15",
+    index: "16",
     name: "Signal Monitor",
     tagline: "A phone call when a new Telegram message arrives",
     summary: "A small Python tool that watches a Telegram channel, calls your phone through Twilio to read the start of a new post aloud, and saves the full text to Telegram Saved Messages.",
@@ -587,7 +641,7 @@ export const projects: Project[] = [
   },
   {
     slug: "offcut",
-    index: "16",
+    index: "17",
     name: "OffCut",
     tagline: "Turn long videos into captioned vertical clips",
     summary: "A local video-editing tool that finds strong moments in long videos, reframes them for 9:16, and adds word-by-word captions. It can also create commentary recaps and watch YouTube channels for new uploads.",
@@ -612,7 +666,7 @@ export const projects: Project[] = [
   },
   {
     slug: "insatiable",
-    index: "17",
+    index: "18",
     name: "iNSA TiABLE",
     tagline: "A Lagos event site for parties, pool nights and December plans",
     summary: "An event-promotion site for Insatiable, bringing upcoming parties, past event details, a gallery and table-booking enquiries together in one place.",
