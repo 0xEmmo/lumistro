@@ -1,0 +1,85 @@
+.stage {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 280px;
+}
+
+.desktop {
+  margin: 0;
+  width: min(100%, 720px);
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  background: #1b1b1b;
+  color: #cfcfcf;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.chrome span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5a5a5a;
+}
+
+.chrome em {
+  margin-left: 8px;
+  font-style: normal;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shot,
+.phoneShot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phone {
+  position: absolute;
+  right: 4%;
+  bottom: -8%;
+  width: min(34%, 168px);
+  margin: 0;
+  padding: 10px 8px 12px;
+  background: #0c0c0c;
+  border: 2px solid #2a2a2a;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.notch {
+  width: 38%;
+  height: 8px;
+  margin: 0 auto 8px;
+  border-radius: 99px;
+  background: #1f1f1f;
+}
+
+.phoneShot {
+  border-radius: 12px;
+}
+
+.dark .desktop {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 720px) {
+  .phone {
+    width: 38%;
+    right: 0;
+  }
+}

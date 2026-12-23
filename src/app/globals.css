@@ -114,6 +114,16 @@ html[data-grid="off"] body::before {
   opacity: 0;
 }
 
+body:has([data-concept-root]) {
+  background: #0e0b08;
+  color: #f6efe3;
+  overflow-x: hidden;
+}
+
+body:has([data-concept-root])::before {
+  display: none;
+}
+
 ::selection {
   background: var(--selection);
 }

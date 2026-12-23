@@ -1,0 +1,244 @@
+.page {
+  --paper: #f4f4f0;
+  --ink: #0a0a0a;
+  --lime: #d6ff3f;
+  --grey: #8a8a86;
+  --radius: min(38vw, 460px);
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-orbit-body), sans-serif;
+  overflow: hidden;
+}
+
+.invert {
+  --paper: #0a0a0a;
+  --ink: #f4f4f0;
+  --grey: #8a8a86;
+}
+
+.invert .above,
+.invert .below {
+  mix-blend-mode: screen;
+}
+
+.top {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-orbit-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.top button {
+  border: 1px solid var(--ink);
+  padding: 6px 10px;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.above,
+.below {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-orbit-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.2rem, 12vw, 9.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+
+.above { margin-top: 4vh; z-index: 3; mix-blend-mode: multiply; }
+.below { margin-bottom: 16vh; z-index: 3; mix-blend-mode: multiply; }
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1400px;
+  display: grid;
+  place-items: center;
+}
+
+.tilt,
+.ring {
+  transform-style: preserve-3d;
+}
+
+.ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ring:active { cursor: grabbing; }
+
+.card {
+  position: absolute;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  text-align: left;
+}
+
+.cardDesk {
+  left: -150px;
+  top: -108px;
+  width: 300px;
+  height: 216px;
+}
+
+.cardMobile {
+  left: -78px;
+  top: -148px;
+  width: 156px;
+  height: 296px;
+  border-radius: 18px;
+  padding: 12px 10px 10px;
+}
+
+.front {
+  outline: 3px solid var(--lime);
+}
+
+.kind {
+  display: block;
+  font-family: var(--font-orbit-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.shot,
+.shotMobile {
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  margin: 8px 0;
+  background: #111;
+}
+
+.shot { height: 148px; }
+.shotMobile {
+  height: 228px;
+  border-radius: 12px;
+}
+
+.card strong {
+  font-family: var(--font-orbit-display), sans-serif;
+  font-size: 1rem;
+}
+
+.copy {
+  position: absolute;
+  left: 18px;
+  bottom: 78px;
+  z-index: 4;
+  max-width: 26rem;
+  background: var(--paper);
+  padding: 8px 0;
+}
+
+.headline {
+  font-family: var(--font-orbit-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+
+.copy p + p {
+  margin-top: 8px;
+  color: var(--grey);
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 20;
+  width: min(520px, 100vw);
+  padding: 28px 22px 90px;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 1px solid var(--ink);
+}
+
+.close {
+  font-family: var(--font-orbit-mono), monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.drawer h2 {
+  margin: 8px 0 12px;
+  font-family: var(--font-orbit-display), sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+
+.meta {
+  font-family: var(--font-orbit-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.links a {
+  border-bottom: 2px solid var(--lime);
+}
+
+.foot {
+  position: absolute;
+  right: 18px;
+  bottom: 86px;
+  z-index: 4;
+  display: flex;
+  gap: 14px;
+  font-family: var(--font-orbit-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .page { --radius: 78vw; }
+  .hero { min-height: 100svh; }
+  .stage { transform: translateY(-2vh) scale(0.92); }
+  .cardDesk { left: -78px; top: -58px; width: 156px; height: 118px; padding: 7px; }
+  .cardMobile { left: -46px; top: -92px; width: 92px; height: 184px; padding: 8px 7px 7px; border-radius: 16px; }
+  .shot { height: 74px; margin: 6px 0; }
+  .shotMobile { height: 138px; margin: 6px 0; }
+  .card strong { font-size: 0.78rem; }
+  .above, .below { font-size: clamp(2.4rem, 14vw, 3.6rem); }
+  .above { margin-top: 8vh; }
+  .below { margin-bottom: 22vh; }
+  .copy { right: 18px; bottom: 92px; max-width: none; }
+  .foot { display: none; }
+}

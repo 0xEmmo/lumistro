@@ -5,7 +5,6 @@ import styles from "./Contact.module.css";
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Frontend / full-stack opportunity")}&body=${encodeURIComponent("Hi Emmanuel,\n\nI came across your portfolio. Here is what we are building and the role or project I have in mind:\n\n")}`;
 const elsewhere = [
   { name: "GitHub", handle: "@0xEmmo", href: site.links.github },
-  { name: "X", handle: "@lumistro", href: site.links.x },
   { name: "LinkedIn", handle: "Emmanuel Balogun", href: site.links.linkedin },
   { name: "Instagram", handle: "@lumistro_", href: site.links.instagram },
 ];

@@ -2,7 +2,7 @@ import { projects } from "./projects";
 
 export const site = {
   name: "Emmanuel Balogun",
-  role: "Frontend & Full-Stack Developer",
+  role: "Full-Stack & Mobile App Developer",
   location: "Lagos, Nigeria",
   timezone: "Africa/Lagos",
   email: "lumistrodev@gmail.com",
@@ -10,7 +10,7 @@ export const site = {
   revision: "2026.10",
   availability: "Open to frontend & full-stack roles",
   openTo: ["Full-time", "Contract", "Freelance"],
-  links: { github: "https://github.com/0xEmmo", x: "https://x.com/lumistro", linkedin: "https://www.linkedin.com/in/emmanuel-balogun-a40844440", instagram: "https://www.instagram.com/lumistro_/" },
+  links: { github: "https://github.com/0xEmmo", linkedin: "https://www.linkedin.com/in/emmanuel-balogun-a40844440", instagram: "https://www.instagram.com/lumistro_/" },
 } as const;
 
 export const statement = {
