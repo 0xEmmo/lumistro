@@ -2,11 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Anybody, Literata } from "next/font/google";
 import { site, intro } from "@/content/site";
-import SmoothScroll from "@/components/SmoothScroll";
-import Nav from "@/components/Nav";
-import Cursor from "@/components/Cursor";
-import Reveals from "@/components/Reveals";
-import Footer from "@/components/Footer";
 
 const anybody = Anybody({
   subsets: ["latin"],
@@ -66,17 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
-      <body>
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <SmoothScroll />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
-        <Cursor />
-        <Reveals />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

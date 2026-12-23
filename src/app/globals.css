@@ -102,6 +102,11 @@ body::after {
   animation: grain 0.9s steps(4) infinite;
 }
 
+/* The design variations bring their own surfaces. */
+body:has([data-lab])::after {
+  display: none;
+}
+
 @keyframes grain {
   0% { transform: translate(0, 0); }
   25% { transform: translate(-3%, 2%); }

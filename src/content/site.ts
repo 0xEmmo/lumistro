@@ -17,9 +17,10 @@ export const site = {
 } as const;
 
 export const intro = {
-  lede: "I build web and mobile apps end to end: the screens people tap, the API behind them, and the release that puts them on the web, the App Store and Google Play.",
+  headline: "I build web and mobile products, from the first screen to the server behind it.",
+  lede: "I design and build products end to end: the interface, the API and data behind it, payments, and the release to the web, the App Store and Google Play.",
   statement:
-    "Most of what I build is for Lagos. People order food, buy tickets for tonight, save with their ajo circle, find the right danfo and trade on what happens next. When the network drops halfway through, the app still has to work.",
+    "I'm currently a full-stack developer at OpinionMarket, a dPay.ng product, where I built the iOS and Android app and work across the web platform, the API and the internal tools. I've also shipped my own products in event ticketing, public transit, food ordering and group savings, and each one is written up with the problem, the decisions and the trade-offs.",
 };
 
 export type Experience = {
@@ -104,6 +105,6 @@ export const principles = [
 ];
 
 export const about = [
-  "I'm Emmanuel, a full-stack and mobile app developer in Lagos. I work on both halves of a product: the interface and brand people see, and the systems underneath that keep it honest.",
-  "By day I work full-time on OpinionMarket at dPay.ng. Outside that I build my own products for events, restaurants, transport, savings circles and commerce, and I write each one up below: the problem, the decisions and what each decision cost.",
+  "I'm Emmanuel Balogun, a full-stack and mobile app developer based in Lagos, Nigeria. I work across the whole product: interface design, React and React Native front ends, Node.js and PostgreSQL back ends, payments and deployment.",
+  "At OpinionMarket I own the mobile app end to end and contribute across the website, the API and the admin tools the team runs the business on. Outside that role I've built and shipped products for event ticketing, public transit, restaurants and group savings.",
 ];
