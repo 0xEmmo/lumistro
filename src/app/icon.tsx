@@ -1,10 +1,5 @@
 import { ImageResponse } from "next/og";
 
-/**
- * The registration mark from the masthead, as the tab icon. Replaces the
- * Create Next App default, which is the one thing on a portfolio that tells a
- * reviewer nobody finished the job.
- */
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
@@ -18,15 +13,15 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#16181c",
+          background: "#080706",
         }}
       >
         <div
           style={{
-            width: 16,
-            height: 16,
-            border: "3px solid #d4562a",
-            background: "rgba(212, 86, 42, 0.25)",
+            width: 14,
+            height: 14,
+            border: "2px solid #E6C38E",
+            background: "rgba(255, 138, 31, 0.35)",
           }}
         />
       </div>

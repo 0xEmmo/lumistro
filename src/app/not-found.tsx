@@ -1,32 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-// Next already emits a noindex directive for this route; adding another one
-// here only produces two competing robots tags in the same head.
 export const metadata: Metadata = {
-  title: "Sheet not found",
+  title: "Not found",
 };
 
 export default function NotFound() {
   return (
     <div className="shell" style={{ paddingBlock: "clamp(5rem, 14vw, 10rem)" }}>
       <p className="label" style={{ marginBottom: "1.25rem" }}>
-        Error 404 — sheet not found
+        404
       </p>
-      <h1 className="serif" style={{ fontSize: "var(--step-display)", maxWidth: "14ch", marginBottom: "1.5rem" }}>
-        That drawing isn&apos;t in the set.
+      <h1
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "clamp(2.2rem, 6vw, 4.5rem)",
+          letterSpacing: "0.1em",
+          maxWidth: "12ch",
+          marginBottom: "1.5rem",
+        }}
+      >
+        This path is not on the map.
       </h1>
       <Link
         href="/"
         style={{
           display: "inline-flex",
-          gap: "0.6rem",
           borderBottom: "1px solid var(--line-strong)",
           paddingBottom: "0.2rem",
-          fontSize: "var(--step-small)",
+          fontFamily: "var(--font-mono)",
+          fontSize: "0.72rem",
+          letterSpacing: "0.16em",
+          textTransform: "uppercase",
         }}
       >
-        <span aria-hidden="true">←</span> Back to the index
+        Back to Arrakis
       </Link>
     </div>
   );

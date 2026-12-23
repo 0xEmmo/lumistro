@@ -1,28 +1,34 @@
+.page {
+  min-height: 100svh;
+  background:
+    linear-gradient(180deg, rgba(8, 7, 6, 0.78), rgba(8, 7, 6, 0.94)),
+    url("/dune/dune-twilight-backdrop.jpg") center / cover no-repeat;
+  background-attachment: fixed;
+  padding-bottom: 3rem;
+}
+
 .breadcrumb {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 1.25rem 0.5rem;
+  padding-block: 1.4rem 0.5rem;
 }
 
 .back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--step-micro);
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-muted);
-  transition: color 220ms var(--ease);
+  color: var(--sand);
 }
 
 .back:hover {
-  color: var(--accent);
+  color: var(--bone);
 }
 
 .header {
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(2.2rem, 6vw, 4.5rem) clamp(1.8rem, 4vw, 2.8rem);
   border-bottom: 1px solid var(--line);
 }
 
@@ -30,35 +36,37 @@
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  font-size: var(--step-micro);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 1.25rem;
+  color: var(--sand);
+  margin-bottom: 1.1rem;
 }
 
 .index {
-  color: var(--accent);
+  color: var(--amber);
 }
 
 .title {
-  font-size: var(--step-display);
-  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.2rem + 4vw, 4.6rem);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.9rem;
 }
 
 .tagline {
-  font-size: var(--step-lead);
-  color: var(--ink);
-  max-width: 44ch;
-  margin-bottom: 1.5rem;
-  font-weight: 300;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem);
+  max-width: 28ch;
+  margin-bottom: 1.2rem;
 }
 
 .summary {
-  max-width: var(--measure);
-  color: var(--ink-muted);
-  line-height: 1.7;
-  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+  max-width: 62ch;
+  color: var(--bone-muted);
+  margin-bottom: clamp(1.6rem, 4vw, 2.4rem);
 }
 
 .metaBar {
@@ -70,7 +78,7 @@
 }
 
 .metaBar dd {
-  font-size: var(--step-small);
+  font-size: 0.92rem;
   margin-top: 0.35rem;
 }
 
@@ -81,51 +89,44 @@
   gap: 0.75rem;
 }
 
-/* Stands in for a source button when the repository is private. */
 .linkNote {
   flex: 1 1 22ch;
-  margin: 0;
   max-width: 52ch;
-  font-size: var(--step-small);
-  line-height: 1.55;
-  color: var(--ink-muted);
+  font-size: 0.9rem;
+  color: var(--bone-muted);
 }
 
 .linkPrimary,
 .linkSecondary {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.25rem;
-  font-size: var(--step-micro);
-  letter-spacing: 0.12em;
+  min-height: 42px;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   border: 1px solid var(--line-strong);
-  transition: background-color 240ms var(--ease), color 240ms var(--ease),
-    border-color 240ms var(--ease);
 }
 
 .linkPrimary {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: var(--bone);
+  color: var(--obsidian);
+  border-color: var(--bone);
 }
 
 .linkPrimary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--sand);
+  border-color: var(--sand);
 }
 
 .linkSecondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--sand);
+  color: var(--sand);
 }
 
-/* ---- Blocks ---- */
-
 .block {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(2.2rem, 5vw, 3.6rem);
   border-bottom: 1px solid var(--line);
 }
 
@@ -133,7 +134,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: clamp(1.3rem, 3vw, 2rem);
 }
 
 .rule {
@@ -143,10 +144,9 @@
 }
 
 .problem {
-  font-size: var(--step-h3);
-  line-height: 1.4;
-  max-width: 40ch;
-  font-weight: 300;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem);
+  line-height: 1.35;
+  max-width: 34ch;
 }
 
 .brief {
@@ -160,13 +160,13 @@
   display: grid;
   grid-template-columns: 2.5rem 1fr;
   gap: 1rem;
-  color: var(--ink-muted);
-  line-height: 1.65;
+  color: var(--bone-muted);
 }
 
 .briefIndex {
-  font-size: var(--step-micro);
-  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--amber);
   letter-spacing: 0.1em;
   padding-top: 0.3rem;
 }
@@ -180,7 +180,7 @@
   display: grid;
   grid-template-columns: 4rem 1fr;
   gap: 1rem;
-  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.2rem);
   border-top: 1px solid var(--line);
 }
 
@@ -190,42 +190,43 @@
 }
 
 .decisionId {
-  font-size: var(--step-micro);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  color: var(--amber);
   padding-top: 0.4rem;
 }
 
 .decisionTitle {
-  font-size: var(--step-h3);
-  margin-bottom: 0.875rem;
+  font-family: var(--font-ui);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+  margin-bottom: 0.8rem;
   max-width: 32ch;
 }
 
 .decisionBody {
-  color: var(--ink-muted);
-  max-width: var(--measure);
-  line-height: 1.7;
-  margin-bottom: 1.25rem;
+  color: var(--bone-muted);
+  max-width: 62ch;
+  margin-bottom: 1.1rem;
 }
 
 .tradeoff {
-  position: relative;
-  border-left: 2px solid var(--accent);
-  background: var(--accent-soft);
-  padding: 1rem 1.25rem;
-  max-width: var(--measure);
-  font-size: var(--step-small);
-  line-height: 1.65;
+  border-left: 2px solid var(--amber);
+  padding: 0.85rem 1.1rem;
+  max-width: 62ch;
+  font-size: 0.92rem;
+  color: var(--bone);
 }
 
 .tradeoffLabel {
   display: block;
-  font-size: var(--step-micro);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.4rem;
+  color: var(--amber);
+  margin-bottom: 0.35rem;
 }
 
 .outcomes {
@@ -236,86 +237,107 @@
 }
 
 .outcome {
-  background: var(--paper);
-  padding: 1.5rem 1.25rem;
+  background: rgba(8, 7, 6, 0.72);
+  padding: 1.4rem 1.2rem;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .outcomeValue {
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.2rem);
+  letter-spacing: 0.08em;
   line-height: 1;
 }
 
 .outcomeLabel {
-  font-size: var(--step-small);
-  color: var(--ink-muted);
-  line-height: 1.5;
+  font-size: 0.9rem;
+  color: var(--bone-muted);
 }
 
 .limits {
   list-style: none;
   display: grid;
-  gap: 0.875rem;
-  max-width: var(--measure);
+  gap: 0.85rem;
+  max-width: 62ch;
 }
 
 .limits li {
   position: relative;
-  padding-left: 1.5rem;
-  color: var(--ink-muted);
-  font-size: var(--step-small);
-  line-height: 1.65;
+  padding-left: 1.4rem;
+  color: var(--bone-muted);
+  font-size: 0.92rem;
 }
 
 .limits li::before {
-  content: "—";
+  content: "–";
   position: absolute;
   left: 0;
-  color: var(--accent);
+  color: var(--amber);
 }
 
-/* ---- Next ---- */
-
 .next {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(2.2rem, 5vw, 3.6rem);
 }
 
 .nextLink {
   display: grid;
-  gap: 0.5rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  gap: 0.45rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
   border: 1px solid var(--line-strong);
-  transition: background-color 280ms var(--ease);
 }
 
 .nextLink:hover {
-  background: var(--paper-raised);
+  border-color: var(--sand);
 }
 
 .nextName {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  font-size: var(--step-h2);
-  transition: color 260ms var(--ease);
-}
-
-.nextLink:hover .nextName {
-  color: var(--accent);
-}
-
-.nextArrow {
-  transition: transform 300ms var(--ease);
-}
-
-.nextLink:hover .nextArrow {
-  transform: translateX(7px);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.3rem);
+  letter-spacing: 0.1em;
 }
 
 .nextTagline {
-  color: var(--ink-muted);
-  font-size: var(--step-small);
+  color: var(--bone-muted);
+  font-size: 0.92rem;
+}
+
+.plate {
+  margin: 0;
+  padding-block: clamp(1.8rem, 4vw, 2.8rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.plateFrame {
+  border: 1px solid var(--line-strong);
+  background: #050403;
+  padding: clamp(0.35rem, 1vw, 0.6rem);
+}
+
+.plateFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plateMobile {
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+}
+
+.plateMobile img {
+  width: min(320px, 100%);
+}
+
+.plateCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--bone-muted);
 }
 
 @media (min-width: 760px) {
@@ -343,37 +365,8 @@
   }
 }
 
-/* ---- Plate: a screenshot of the live build ---- */
-
-.plate {
-  margin: 0;
-  padding-block: clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--line);
-}
-
-.plateFrame {
-  border: 1px solid var(--line-strong);
-  background: var(--paper-raised);
-  padding: clamp(0.375rem, 1vw, 0.625rem);
-}
-
-.plateFrame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.plateCaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-top: 0.875rem;
-  font-size: var(--step-small);
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
-
-.plateCaption :global(.label) {
-  color: var(--accent);
+@media (max-width: 760px) {
+  .page {
+    background-attachment: scroll;
+  }
 }

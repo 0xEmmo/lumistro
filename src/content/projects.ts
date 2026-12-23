@@ -1,11 +1,141 @@
 export type Decision = { title: string; body: string; tradeoff: string };
 export type ProjectImage = { src: string; width: number; height: number; alt: string; caption: string };
-export type Project = { slug: string; index: string; name: string; tagline: string; summary: string; year: string; role: string; category: string; featured: boolean; stack: string[]; links: { live?: string; repo?: string; note?: string }; image?: ProjectImage; problem: string; brief: string[]; decisions: Decision[]; outcomes: { value: string; label: string }[]; limits: string[] };
+export type Project = { slug: string; index: string; name: string; tagline: string; summary: string; year: string; role: string; category: string; featured: boolean; stack: string[]; links: { live?: string; repo?: string; prototype?: string; note?: string }; image?: ProjectImage; imageMobile?: ProjectImage; problem: string; brief: string[]; decisions: Decision[]; outcomes: { value: string; label: string }[]; limits: string[] };
 
 export const projects: Project[] = [
+
+  {
+    slug: "opinionmarket",
+    index: "01",
+    name: "OpinionMarket",
+    tagline: "Prediction markets for real-world events, on the web and in the hand",
+    summary: "Full-stack and mobile app engineering on OpinionMarket at dPay.ng: a live prediction market at opinionmarket.ng, plus the interactive Market Floor prototype — category rails, search and sort, per-outcome charts, a Buy/Sell Yes/No ticket, and mobile-first navigation.",
+    year: "2026",
+    role: "Full-Stack & Mobile App Developer",
+    category: "Fintech · Prediction markets",
+    featured: true,
+    stack: ["Next.js", "React", "TypeScript", "Mobile-first UI", "Market charts", "Order ticket", "Vercel"],
+    links: {
+      live: "https://www.opinionmarket.ng",
+      prototype: "https://opinionmarket-landing.vercel.app",
+      note: "Live product at opinionmarket.ng. The Market Floor prototype is a separate assessment build with demo-only figures.",
+    },
+    image: {
+      src: "/work/opinionmarket.webp",
+      width: 1440,
+      height: 900,
+      alt: "OpinionMarket live product: featured markets, Yes/No prices and a feed of recent trades on real-world events",
+      caption: "The live OpinionMarket floor — featured markets, outcome prices and recent trades.",
+    },
+    imageMobile: {
+      src: "/work/opinionmarket-m.webp",
+      width: 390,
+      height: 844,
+      alt: "OpinionMarket on a phone with featured markets and bottom navigation",
+      caption: "OpinionMarket on a phone — featured market, chance reading and bottom navigation.",
+    },
+    problem: "People already argue about elections, matches, prices and culture in group chats. A prediction market turns that argument into a price — but only if the floor is readable on a phone, the ticket is obvious, and the product never pretends a demo trade is real money.",
+    brief: [
+      "Trade on real-world events across politics, sports, entertainment, technology, economy and world events on the live OpinionMarket product.",
+      "The Market Floor prototype adds category rails, search and sort, per-outcome charts, a Buy/Sell Yes/No order ticket, quick-picks, a demo trade flow and mobile-first bottom navigation.",
+      "Featured markets show a leading outcome, a chance reading and a short price history so a visitor can read the room before opening a ticket.",
+      "The prototype is explicit about its boundary: no login, no wallet, no real order and no payment processing.",
+    ],
+    decisions: [
+      {
+        title: "The assessment prototype had to feel like a floor, not a landing page",
+        body: "The Market Floor build is an interactive front-end: browse curated markets, filter by category, open a market, read a chart and walk a Yes/No ticket. Demo wallet figures and comments are labelled as illustrative so the interface can be judged without implying a live exchange.",
+        tradeoff: "A prototype can prove the interaction model quickly, but it cannot stand in for the live product's markets, settlement or accounts.",
+      },
+      {
+        title: "Yes and No have to be operable with a thumb",
+        body: "Each outcome row exposes a clear Yes or No action, and the ticket keeps Buy/Sell, outcome and amount on one sheet. Mobile bottom navigation keeps Floor, search and profile reachable without a desktop sidebar.",
+        tradeoff: "A thumb-first ticket leaves less room for dense desktop chrome, which is the right trade on the device most people will actually use.",
+      },
+      {
+        title: "Live product and prototype stay distinct",
+        body: "opinionmarket.ng is the live prediction market. opinionmarket-landing.vercel.app is the interactive Market Floor prototype from the assessment. Case-study claims stay inside what those two surfaces actually show.",
+        tradeoff: "Two URLs need explaining, but collapsing them into one story would invent a product history that is not true.",
+      },
+    ],
+    outcomes: [
+      { value: "Live", label: "prediction market at opinionmarket.ng" },
+      { value: "Prototype", label: "Market Floor with ticket, charts, rails and bottom navigation" },
+      { value: "dPay.ng", label: "full-time full-stack and mobile app work on OpinionMarket" },
+    ],
+    limits: [
+      "No App Store listing, download count or user figure is claimed here.",
+      "The Market Floor prototype uses illustrative values and does not place real orders or move money.",
+      "Source for the live dPay.ng product is not published from this portfolio.",
+    ],
+  },
+  {
+    slug: "board",
+    index: "02",
+    name: "Board",
+    tagline: "A free public transport guide that tells you where to stand and what to shout",
+    summary: "A mobile-first transit guide built with Next.js, TypeScript and Neon Postgres. Mark a start with GPS or a map pin, find the fastest, cheapest or alternative route, and follow street-level boarding steps for danfo, BRT, korope, keke, rail and ferry.",
+    year: "2026",
+    role: "Full-Stack & Mobile App Developer",
+    category: "Transit · Public transport",
+    featured: true,
+    stack: ["Next.js", "TypeScript", "Neon Postgres", "Maps", "GPS", "Vercel"],
+    links: {
+      live: "https://board-lagos.vercel.app",
+      note: "The source repository is private. Open the live app to plan a route or send a fare.",
+    },
+    image: {
+      src: "/work/board.webp",
+      width: 1440,
+      height: 900,
+      alt: "Board on desktop: a city map with BRT, rail, ferry, park and keke filters beside a route sheet for choosing a start and destination",
+      caption: "Board on desktop — map filters, a from/to sheet and popular hops.",
+    },
+    imageMobile: {
+      src: "/work/board-m.webp",
+      width: 390,
+      height: 844,
+      alt: "Board on a phone with from/to fields, map filters and route results",
+      caption: "Board on a phone — from/to sheet, map filters and labelled route answers.",
+    },
+    problem: "City transport is a chain of parks, conductors and shouted destinations. Visitors and even residents lose time because the useful facts — where to stand, what to shout, what a danfo or BRT actually costs — live in people's heads, not on a map.",
+    brief: [
+      "Choose a start and destination from parks, stations and jetties, or drop a GPS / map pin for where you are standing.",
+      "Compare fastest, cheapest and alternative routes across danfo, BRT, korope, keke, rail and ferry.",
+      "Read street-level boarding steps: where to board, what the conductor shouts, and where to get down.",
+      "Use the interactive park and station map, then send a crowdsourced route or fare from /contribute.",
+    ],
+    decisions: [
+      {
+        title: "The useful unit is a boarding step, not a polyline",
+        body: "A journey is a sequence of places and phrases. Each leg stores where to stand, the callout to shout, where to drop, and a fare range, so the interface can walk someone to a real shelter, jetty or station.",
+        tradeoff: "Hand-kept boarding notes take longer to write than a generic directions API, but a polyline alone does not tell you which vehicle to enter.",
+      },
+      {
+        title: "Fastest, cheapest and alternative are first-class answers",
+        body: "The route finder returns labelled options instead of a single best path. A danfo hop, a cheaper korope, and a rail alternative can all be true at once, and the rider chooses with time, fare and transfers in view.",
+        tradeoff: "Three answers need a clearer sheet than one highlighted route, which is still better than hiding the trade-off.",
+      },
+      {
+        title: "Fares stay correctable by the people paying them",
+        body: "Neon Postgres holds stops, legs and fare ranges. Commuters can submit a route or today's fare from /contribute, so the guide can move when fuel prices and conductors move.",
+        tradeoff: "Crowdsourced fares need review and can lag a sudden price jump, which is still closer to the street than a frozen table.",
+      },
+    ],
+    outcomes: [
+      { value: "Live", label: "free public guide at board-lagos.vercel.app" },
+      { value: "3", label: "route answers: fastest, cheapest and alternative" },
+      { value: "Street", label: "boarding steps, callouts and drop-off notes for each leg" },
+    ],
+    limits: [
+      "Road times include a local buffer; they are planning figures, not a live traffic guarantee.",
+      "Some hub coordinates are marked approximate where the interchange is the landmark.",
+      "The GitHub repository is private, so this portfolio links the live app only.",
+    ],
+  },
   {
     slug: "lagos-live",
-    index: "01",
+    index: "03",
     name: "Lagos Live",
     tagline: "Event discovery, ticketing and door check-in for Lagos nightlife",
     summary: "A Next.js and Supabase platform where guests find events and buy tickets, hosts create events and request payouts, and door staff check guests in by QR code — even when the venue's network drops.",
@@ -15,6 +145,8 @@ export const projects: Project[] = [
     featured: true,
     stack: ["Next.js 14 (App Router)", "TypeScript", "Supabase (Postgres, Auth, RLS)", "Zustand", "Tailwind CSS", "shadcn/ui", "Paystack", "Mapbox GL", "Resend", "Vercel"],
     links: { live: "https://www.lagoslive.com.ng", repo: "https://github.com/0xEmmo/LagosLive" },
+    image: { src: "/work/lagos-live.webp", width: 1440, height: 900, alt: "Lagos Live homepage: What's happening in Lagos, event search and featured nights", caption: "Lagos Live on desktop — event discovery, search and featured nights." },
+    imageMobile: { src: "/work/lagos-live-m.webp", width: 390, height: 844, alt: "Lagos Live on a phone with search, explore events and bottom navigation", caption: "Lagos Live on a phone — search, explore and bottom navigation." },
     problem: "Lagos event information is spread across Instagram posts, WhatsApp chats and flyers, and ticket sales often go through bank transfers and screenshots. Guests need one place to find a night out and pay for it, hosts need to sell tickets and get paid, and the person at the door needs to know whether a ticket is real — on a phone, in a crowded venue, often with poor signal.",
     brief: [
       "Guests browse, search, filter and map events, save the ones they like, and buy one of several ticket types through Paystack — with or without an account.",
@@ -51,7 +183,7 @@ export const projects: Project[] = [
   },
   {
     slug: "foodician",
-    index: "02",
+    index: "04",
     name: "Foodician",
     tagline: "Ordering, kitchen display and rider delivery in one restaurant app",
     summary: "A Next.js and Supabase restaurant platform: customers order from a mobile menu and pay with Flutterwave, the kitchen sees orders arrive live on a display screen, riders pick up deliveries from their own view, and staff manage menu, orders and refunds from an admin dashboard.",
@@ -61,6 +193,8 @@ export const projects: Project[] = [
     featured: true,
     stack: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Supabase (Postgres, Auth, Realtime)", "Zustand", "Tailwind CSS v4", "Flutterwave", "Leaflet", "Resend"],
     links: { live: "https://treatsbyfoodician.com.ng/", repo: "https://github.com/0xEmmo/foodician-app" },
+    image: { src: "/work/foodician.webp", width: 1440, height: 900, alt: "Treats by Foodician ordering app on desktop", caption: "Foodician on desktop — pickup and delivery ordering." },
+    imageMobile: { src: "/work/foodician-m.webp", width: 390, height: 844, alt: "Treats by Foodician on a phone with sign-in and bottom navigation", caption: "Foodician on a phone — sign-in and bottom navigation." },
     problem: "A restaurant's website is usually just a menu. The real work starts after someone taps 'order': the kitchen has to see it, a rider has to collect it, the delivery fee has to make sense for where the customer lives, and someone has to handle refunds and questions. Phone calls and WhatsApp messages break down as orders grow.",
     brief: [
       "Customers browse the menu, add extras, save favourite items and addresses, apply promo or referral codes, and pay through Flutterwave.",
@@ -97,7 +231,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lumistro-relay",
-    index: "03",
+    index: "05",
     name: "Lumistro Relay",
     tagline: "AI reply drafts that stick to facts the owner has approved",
     summary: "A workspace where a small business owner saves approved facts — hours, menu, prices, delivery, payment methods — and tests an AI receptionist that drafts replies from those facts and hands anything risky to a human.",
@@ -143,7 +277,7 @@ export const projects: Project[] = [
   },
   {
     slug: "third-mainland",
-    index: "04",
+    index: "06",
     name: "Third Mainland",
     tagline: "A GPU-rendered night map of how Lagos moves through a day",
     summary: "An installable web app where 40,000 particles flow along Lagos’s real roads, BRT lanes, rail lines and ferry routes. Scrub the clock or switch to a Saturday or a rain day, and every corridor’s speed, journey time and timetable changes with it.",
@@ -190,7 +324,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ajo",
-    index: "05",
+    index: "07",
     name: "Ajo",
     tagline: "An offline-first ledger for ajo and esusu savings circles",
     summary: "An installable web app for the person who keeps the book in a savings circle: who has paid, who is short and whose turn it is to collect. It works at the market with no signal, and when two phones edit the same week while out of touch, it shows both versions instead of quietly losing one.",
@@ -237,7 +371,7 @@ export const projects: Project[] = [
   },
   {
     slug: "focus-lens",
-    index: "06",
+    index: "08",
     name: "Focus Lens",
     tagline: "See a page the way a keyboard does",
     summary: "A Chrome extension and an installable demo, built from one codebase, that numbers every tab stop on a page, draws the path between them and points at where keyboard and screen reader users get stuck — focus traps, unnamed controls, failing contrast and removed focus rings.",
@@ -284,7 +418,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ewa",
-    index: "07",
+    index: "09",
     name: "Ẹwà",
     tagline: "A Next.js skincare store for brown and deep skin",
     summary: "A storefront for five African skincare brands: browse eighteen products, build a routine with a short quiz, match a shade, and check out by card, transfer or pay on delivery — then follow the order from packing to the rider.",
@@ -331,7 +465,7 @@ export const projects: Project[] = [
   },
   {
     slug: "koko",
-    index: "08",
+    index: "10",
     name: "Kòkó",
     tagline: "Book the hands behind the work",
     summary: "A booking web app for independent photographers, barbers, braiders and makeup artists in Lagos and Abuja. Clients browse real portfolios, pick a time that is actually free and secure it with a deposit; creatives get a small studio dashboard for their week.",
@@ -378,7 +512,7 @@ export const projects: Project[] = [
   },
   {
     slug: "haze",
-    index: "09",
+    index: "11",
     name: "Haze",
     tagline: "A fragrance store built around the fact you can’t smell it online",
     summary: "A shop for a small, fictional Lagos fragrance and candle house. Instead of a grid and a buy button, it gives you ways in: a swipe quiz that matches scents with reasons, a scent wheel you can spin, side-by-side comparison, and a sample box whose cost comes back as credit on a full bottle.",
@@ -425,7 +559,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-news-surface",
-    index: "10",
+    index: "12",
     name: "AI News Surface",
     tagline: "Live headlines turned into short AI-written articles you can question",
     summary: "A Next.js app that pulls current headlines from NewsAPI, uses a Groq-hosted Llama model to expand one into a short article, and lets the reader ask follow-up questions about it.",
@@ -464,7 +598,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biras-place",
-    index: "11",
+    index: "13",
     name: "Bira’s Place",
     tagline: "A Nigerian kitchen and lounge, brought into one mobile-first site",
     summary: "A hospitality site that brings together a browsable menu and basket, lounge and event information, and table or party enquiries in one responsive flow.",
@@ -492,7 +626,7 @@ export const projects: Project[] = [
   },
   {
     slug: "retrospacer",
-    index: "12",
+    index: "14",
     name: "RETROSPACER",
     tagline: "A cosmic streetwear storefront prototype built without a framework",
     summary: "A single-page streetwear store written in plain HTML, CSS and JavaScript, with a catalogue, wishlist, cart, checkout flow, demo sign-in and an admin panel for products and coupons — all stored in the browser.",
@@ -520,7 +654,7 @@ export const projects: Project[] = [
   },
   {
     slug: "deans-cup",
-    index: "13",
+    index: "15",
     name: "Dean’s Cup FPL",
     tagline: "Fantasy football for a real university community",
     summary: "A fantasy football platform for a UNILAG competition, with squad management, scoring, leaderboards and an admin dashboard.",
@@ -547,7 +681,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lumistro-pitch",
-    index: "14",
+    index: "16",
     name: "Lumistro Restaurant Pitch",
     tagline: "A pitch site that makes a restaurant concept easy to remember",
     summary: "A focused presentation site for a restaurant concept, telling a clear visual story about the idea, the atmosphere and the opportunity.",
@@ -567,7 +701,7 @@ export const projects: Project[] = [
   },
   {
     slug: "signal-monitor",
-    index: "15",
+    index: "17",
     name: "Signal Monitor",
     tagline: "A phone call when a new Telegram message arrives",
     summary: "A small Python tool that watches a Telegram channel, calls your phone through Twilio to read the start of a new post aloud, and saves the full text to Telegram Saved Messages.",
@@ -587,7 +721,7 @@ export const projects: Project[] = [
   },
   {
     slug: "offcut",
-    index: "16",
+    index: "18",
     name: "OffCut",
     tagline: "Turn long videos into captioned vertical clips",
     summary: "A local video-editing tool that finds strong moments in long videos, reframes them for 9:16, and adds word-by-word captions. It can also create commentary recaps and watch YouTube channels for new uploads.",
@@ -612,7 +746,7 @@ export const projects: Project[] = [
   },
   {
     slug: "insatiable",
-    index: "17",
+    index: "19",
     name: "iNSA TiABLE",
     tagline: "A Lagos event site for parties, pool nights and December plans",
     summary: "An event-promotion site for Insatiable, bringing upcoming parties, past event details, a gallery and table-booking enquiries together in one place.",
