@@ -120,13 +120,21 @@ export function createCanvas2DRenderer(canvas: HTMLCanvasElement): DesertRendere
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, w, horizon);
 
-    ctx.fillStyle = night > 0.5 ? "#c47a32" : "#f0c27a";
+    const sunGlow = ctx.createRadialGradient(w * 0.72, horizon - h * 0.12, h * 0.01, w * 0.72, horizon - h * 0.12, h * 0.16);
+    sunGlow.addColorStop(0, night > 0.5 ? "rgba(255, 243, 214, 0.7)" : "#fff3d6");
+    sunGlow.addColorStop(0.22, night > 0.5 ? "rgba(229, 154, 69, 0.45)" : "rgba(229, 154, 69, 0.7)");
+    sunGlow.addColorStop(1, "rgba(229, 154, 69, 0)");
+    ctx.fillStyle = sunGlow;
     ctx.beginPath();
-    ctx.arc(w * 0.72, horizon - h * 0.12, h * 0.045, 0, Math.PI * 2);
+    ctx.arc(w * 0.72, horizon - h * 0.12, h * 0.16, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = night > 0.5 ? "#a85e24" : "#e8a050";
+    ctx.fillStyle = night > 0.5 ? "#e8c48a" : "#fff3d6";
     ctx.beginPath();
-    ctx.arc(w * 0.80, horizon - h * 0.08, h * 0.028, 0, Math.PI * 2);
+    ctx.arc(w * 0.72, horizon - h * 0.12, h * 0.028, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = night > 0.5 ? "#d9a15a" : "#f6e2b8";
+    ctx.beginPath();
+    ctx.arc(w * 0.80, horizon - h * 0.08, h * 0.018, 0, Math.PI * 2);
     ctx.fill();
 
     const sand = ctx.createLinearGradient(0, horizon, 0, h);

@@ -67,10 +67,10 @@ float duneHeight(vec2 p, float t) {
     fbm(p.yx * 0.9 - vec2(0.0, t * 0.02))
   );
   float h = 0.0;
-  h += 0.62 * ridged(q * 1.05);
-  h += 0.28 * ridged(q * 2.35 + 3.4);
-  h += 0.12 * fbm(q * 5.8 + t * 0.04);
-  h += 0.035 * sin(q.x * 28.0 + q.y * 7.0 + t * 1.3 + u_wind * 4.0);
+  h += 0.70 * ridged(q * 0.92);
+  h += 0.22 * ridged(q * 1.78 + 3.4);
+  h += 0.045 * fbm(q * 3.2 + t * 0.03);
+  h += 0.016 * sin(q.x * 13.0 + q.y * 4.0 + t * 1.1 + u_wind * 3.0);
   return h;
 }
 
@@ -145,15 +145,25 @@ void main() {
 
     vec2 sun1 = vec2(0.66 + par.x * 0.03, horizon + 0.168 - u_scroll * 0.04);
     vec2 sun2 = vec2(0.80 + par.x * 0.02, horizon + 0.092 - u_scroll * 0.03);
-    vec2 p1 = (suv - sun1) * vec2(1.0, 1.12);
-    vec2 p2 = (suv - sun2) * vec2(1.0, 1.12);
+    vec2 p1 = (suv - sun1) * vec2(1.0, 1.08);
+    vec2 p2 = (suv - sun2) * vec2(1.0, 1.08);
     float d1 = length(p1);
     float d2 = length(p2);
     float sunFade = 1.0 - night * 0.62;
-    col += vec3(1.0, 0.78, 0.38) * exp(-d1 * 18.0) * 1.2 * sunFade;
-    col += vec3(0.98, 0.62, 0.28) * exp(-d1 * 3.8) * 0.34 * sunFade;
-    col += vec3(1.0, 0.72, 0.32) * exp(-d2 * 22.0) * 1.05 * sunFade;
-    col += vec3(0.95, 0.55, 0.22) * exp(-d2 * 5.2) * 0.22 * sunFade;
+    vec3 solarCore = vec3(1.0, 0.953, 0.839);
+    vec3 solarAmber = vec3(0.898, 0.604, 0.271);
+    float disc1 = 1.0 - smoothstep(0.022, 0.032, d1);
+    float limb1 = 1.0 - smoothstep(0.028, 0.052, d1);
+    float disc2 = 1.0 - smoothstep(0.015, 0.023, d2);
+    float limb2 = 1.0 - smoothstep(0.020, 0.038, d2);
+    col += solarCore * disc1 * 1.18 * sunFade;
+    col += mix(solarCore, solarAmber, 0.62) * limb1 * 0.28 * sunFade;
+    col += solarAmber * exp(-d1 * 8.4) * 0.34 * sunFade;
+    col += solarAmber * exp(-d1 * 2.8) * 0.12 * sunFade;
+    col += solarCore * disc2 * 1.05 * sunFade;
+    col += mix(solarCore, solarAmber, 0.58) * limb2 * 0.24 * sunFade;
+    col += solarAmber * exp(-d2 * 10.2) * 0.26 * sunFade;
+    col += solarAmber * exp(-d2 * 3.4) * 0.09 * sunFade;
 
     float cloud = fbm(vec2(warped.x * 3.2 + u_time * 0.01, warped.y * 4.0));
     col += vec3(0.18, 0.10, 0.05) * cloud * 0.08 * (1.0 - t);
@@ -173,11 +183,11 @@ void main() {
     col = mix(col, sandMid, smoothstep(0.32, 0.72, light));
     col = mix(col, sandLit, pow(light, 2.4) * (0.5 + 0.5 * (1.0 - night)));
 
-    float rip = sin(gp.x * 42.0 + gp.y * 11.0 + u_time * 1.5 + h * 8.0 + u_wind * 6.0);
-    col += vec3(0.10, 0.06, 0.03) * rip * 0.07 * depth;
+    float rip = sin(gp.x * 20.0 + gp.y * 5.6 + u_time * 1.15 + h * 4.6 + u_wind * 4.0);
+    col += vec3(0.10, 0.06, 0.03) * rip * 0.032 * depth;
 
-    float grain = hash(gl_FragCoord.xy + floor(u_time * 24.0));
-    col += (grain - 0.5) * 0.04;
+    float grain = hash(gl_FragCoord.xy + floor(u_time * 18.0));
+    col += (grain - 0.5) * 0.016;
 
     col = mix(skyHor, col, smoothstep(0.0, 0.2, depth));
     col *= mix(1.0, 0.78, night * 0.65);
