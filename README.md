@@ -1,3 +1,3 @@
-# Emmanuel Balogun Portfolio
+# Emmanuel Balogun — Lumistro
 
-Portfolio for Emmanuel Balogun — frontend and full-stack developer in Lagos. Built from the reference portfolio architecture with Emmanuel's own identity, projects and stack.
+Portfolio for Emmanuel Balogun, Full-Stack & Mobile App Developer. The live site is an interactive Arrakis desert: a WebGL2 landscape, a working thumper, and the project archive.

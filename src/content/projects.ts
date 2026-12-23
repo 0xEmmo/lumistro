@@ -637,7 +637,9 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
-export function getProject(slug: string) { return projects.find((p) => p.slug === slug); }
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
 export const otherRepos = [
   { name: "urban-street", note: "Brand site for a street food business", lang: "Web", href: "https://urbanstreet.vercel.app/" },
   { name: "colosseum-idea-lab", note: "AI-generated startup ideas modelled after hackathon winners", lang: "AI / Web", href: "https://colosseum-idea-lab.vercel.app/" },
