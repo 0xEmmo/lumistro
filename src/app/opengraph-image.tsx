@@ -1,21 +1,25 @@
 import { ImageResponse } from "next/og";
-import { site, statement } from "@/content/site";
+import { site } from "@/content/site";
 
-/**
- * The share card. The metadata declares `summary_large_image`, so without this
- * route every link posted to LinkedIn or X renders as a blank rectangle.
- * Drawn with plain divs — Satori supports no external CSS and no CSS modules,
- * so the drafting-paper tokens are repeated here by hand.
- */
-export const alt = `${site.name} — ${site.role}`;
+/** The share card: the name over a long-exposure road of headlights and taillights. */
+export const alt = `${site.name}, ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAPER = "#ece8df";
-const INK = "#16181c";
-const INK_MUTED = "#676d75";
-const LINE = "rgba(22, 24, 28, 0.16)";
-const ACCENT = "#b23a17";
+const NIGHT = "#0b1526";
+const HEADLIGHT = "#f4eedc";
+const DANFO = "#f5c518";
+const TAIL = "#ff4a3d";
+const FOG = "#94a1b8";
+
+const streaks = [
+  { top: 420, h: 3, color: DANFO, from: 0.0, to: 0.95, o: 0.9 },
+  { top: 436, h: 2, color: HEADLIGHT, from: 0.1, to: 1, o: 0.6 },
+  { top: 452, h: 4, color: DANFO, from: 0.05, to: 0.8, o: 0.55 },
+  { top: 492, h: 3, color: TAIL, from: 0.2, to: 1, o: 0.85 },
+  { top: 506, h: 2, color: TAIL, from: 0, to: 0.7, o: 0.5 },
+  { top: 520, h: 3, color: TAIL, from: 0.3, to: 1, o: 0.4 },
+];
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -26,62 +30,36 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          background: PAPER,
-          backgroundImage: `linear-gradient(to right, rgba(22,24,28,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(22,24,28,0.05) 1px, transparent 1px)`,
-          backgroundSize: "88px 88px",
+          position: "relative",
+          background: NIGHT,
           padding: "64px 72px",
+          color: HEADLIGHT,
           fontFamily: "sans-serif",
-          color: INK,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: 20,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: INK_MUTED,
-            borderBottom: `1px solid ${LINE}`,
-            paddingBottom: 24,
-          }}
-        >
-          <span>{site.name}</span>
-          <span>Rev {site.revision}</span>
+        {streaks.map((s, i) => (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: s.from * 1200,
+              width: (s.to - s.from) * 1200,
+              top: s.top,
+              height: s.h,
+              opacity: s.o,
+              background: `linear-gradient(90deg, transparent, ${s.color} 30%, ${s.color} 70%, transparent)`,
+              boxShadow: `0 0 18px ${s.color}`,
+            }}
+          />
+        ))}
+        <div style={{ display: "flex", fontSize: 26, color: DANFO }}>{site.role}</div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 36, fontSize: 132, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4 }}>
+          <span>{site.firstName.toUpperCase()}</span>
+          <span>{site.lastName.toUpperCase()}</span>
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <span style={{ width: 56, height: 3, background: ACCENT }} />
-            <span
-              style={{
-                fontSize: 22,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: INK_MUTED,
-              }}
-            >
-              {site.role}
-            </span>
-          </div>
-          <div style={{ fontSize: 74, lineHeight: 1.08, maxWidth: 940 }}>{statement.headline}</div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: 20,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: INK_MUTED,
-            borderTop: `1px solid ${LINE}`,
-            paddingTop: 24,
-          }}
-        >
+        <div style={{ display: "flex", marginTop: "auto", justifyContent: "space-between", fontSize: 24, color: FOG }}>
           <span>{site.location}</span>
-          <span>{site.availability}</span>
+          <span>{site.url.replace("https://", "")}</span>
         </div>
       </div>
     ),

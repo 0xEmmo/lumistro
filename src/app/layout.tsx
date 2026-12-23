@@ -1,96 +1,81 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Mono, Newsreader } from "next/font/google";
-import { site, statement } from "@/content/site";
-import Masthead from "@/components/Masthead";
-import Colophon from "@/components/Colophon";
-import ScrollRule from "@/components/ScrollRule";
-import CoordReadout from "@/components/CoordReadout";
-import RevealEngine from "@/components/RevealEngine";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Anybody, Literata } from "next/font/google";
+import { site, intro } from "@/content/site";
+import SmoothScroll from "@/components/SmoothScroll";
+import Nav from "@/components/Nav";
+import Cursor from "@/components/Cursor";
+import Reveals from "@/components/Reveals";
+import Footer from "@/components/Footer";
 
-const mono = IBM_Plex_Mono({
+const anybody = Anybody({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-mono",
+  axes: ["wdth"],
+  variable: "--font-anybody",
   display: "swap",
 });
 
-const serif = Newsreader({
+const literata = Literata({
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  axes: ["opsz"],
+  variable: "--font-literata",
   display: "swap",
 });
+
+const title = `${site.name}, ${site.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
-  },
-  description: statement.lede,
-  authors: [{ name: site.name, url: site.links.github }],
+  title: { default: title, template: `%s | ${site.name}` },
+  description: intro.lede,
+  authors: [{ name: site.name, url: site.links.github.href }],
   keywords: [
     "Emmanuel Balogun",
-    "frontend engineer",
-    "full-stack engineer",
-    "React",
-    "TypeScript",
+    "full-stack developer",
+    "mobile app developer",
+    "React Native",
+    "Expo",
     "Next.js",
+    "TypeScript",
     "Lagos",
     "Nigeria",
+    "OpinionMarket",
   ],
   openGraph: {
     type: "website",
     locale: "en_NG",
-    title: `${site.name} — ${site.role}`,
-    description: statement.headline,
+    title,
+    description: intro.lede,
     siteName: site.name,
   },
-  twitter: {
-    card: "summary_large_image",
-    creator: "@lumistro",
-    title: `${site.name} — ${site.role}`,
-    description: statement.headline,
-  },
-  // No `robots` key on purpose. Indexing is already the default without one,
-  // and declaring it here made every route inherit "index, follow" — including
-  // the 404, which then shipped a tag contradicting Next's own noindex.
+  twitter: { card: "summary_large_image", title, description: intro.lede },
 };
 
-/** Applies the stored theme before first paint so the page never flashes. */
-const themeScript = `
-(function(){
-  try {
-    var t = localStorage.getItem('theme');
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'blueprint' : 'paper';
-    document.documentElement.setAttribute('data-theme', t);
-    if (localStorage.getItem('grid') === 'off') document.documentElement.setAttribute('data-grid', 'off');
-    // Arm the reveal animation before first paint, so nothing flashes in and back out.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.setAttribute('data-reveal-ready', '');
-    }
-  } catch (e) {}
-})();
-`;
+export const viewport: Viewport = {
+  themeColor: "#0b1526",
+  colorScheme: "dark",
+};
+
+/** Arms motion before first paint, so nothing renders visible and then hides. */
+const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="paper" className={`${mono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${anybody.variable} ${literata.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Masthead />
+        <SmoothScroll />
+        <Nav />
         <main id="main">{children}</main>
-        <Colophon />
-        <ScrollRule />
-        <CoordReadout />
-        <RevealEngine />
+        <Footer />
+        <Cursor />
+        <Reveals />
       </body>
     </html>
   );

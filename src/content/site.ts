@@ -1,90 +1,109 @@
-import { projects } from "./projects";
-
 export const site = {
   name: "Emmanuel Balogun",
-  role: "Full-Stack & Mobile Developer",
+  firstName: "Emmanuel",
+  lastName: "Balogun",
+  role: "Full-Stack & Mobile App Developer",
+  roleShort: "Web & mobile app developer",
   location: "Lagos, Nigeria",
   timezone: "Africa/Lagos",
   email: "lumistrodev@gmail.com",
   url: "https://lumistro.vercel.app",
-  revision: "2026.12",
-  availability: "Open to full-stack & mobile roles",
-  openTo: ["Full-time", "Contract", "Freelance"],
-  links: { github: "https://github.com/0xEmmo", x: "https://x.com/lumistro", linkedin: "https://www.linkedin.com/in/emmanuel-balogun-a40844440", instagram: "https://www.instagram.com/lumistro_/" },
+  availability: "Open to full-stack and mobile roles",
+  links: {
+    github: { label: "GitHub", handle: "0xEmmo", href: "https://github.com/0xEmmo" },
+    linkedin: { label: "LinkedIn", handle: "Emmanuel Balogun", href: "https://www.linkedin.com/in/emmanuel-balogun-a40844440" },
+    instagram: { label: "Instagram", handle: "lumistro_", href: "https://www.instagram.com/lumistro_/" },
+  },
 } as const;
 
-export const statement = {
-  headline: "I build the whole thing, and then keep it running.",
-  lede: "I'm a full-stack and mobile developer in Lagos. At OpinionMarket I build the website, the API and the iOS and Android app for a live prediction market. On my own I ship web products with React, Next.js and TypeScript, and the systems behind them: Node and Express APIs, Supabase and Postgres, payments and webhooks.",
-};
-
-export const figures = [
-  { value: String(projects.length), unit: "projects", label: "Events, food, commerce, fintech, transit, accessibility, AI and automation" },
-  { value: String(projects.filter((p) => p.links.live).length), unit: "live", label: "Public deployments you can open right now" },
-  { value: "3", unit: "platforms", label: "Web, iOS and Android, shipped in production at OpinionMarket" },
-];
-
-export const principles = [
-  { id: "P-01", rule: "Make the first screen useful.", note: "A visitor should understand what a product is, who it is for and what to do next without waiting for a long animation or a second round trip." },
-  { id: "P-02", rule: "Design for the device people actually have.", note: "Responsive is not a smaller desktop. I start with the phone, the network and the context a person is in when they need the product." },
-  { id: "P-03", rule: "One source of truth beats three clever copies.", note: "Shared rules, typed data and reusable components keep interfaces consistent and make changes safer as a project grows." },
-  { id: "P-04", rule: "A failure should tell someone what to do next.", note: "Empty states, errors and loading states are product surfaces. They should explain the situation instead of leaving the user staring at a broken screen." },
-  { id: "P-05", rule: "Ship the interface the value needs.", note: "Sometimes that means a polished React product; sometimes it means a focused landing page or a fast tool. The right build is the one that helps the user sooner." },
-  { id: "P-06", rule: "Keep the visual system intentional.", note: "Tokens, type, spacing and roles make a product feel like one product instead of a collection of screens assembled at different times." },
-];
-
-export const stack = [
-  { group: "Languages", items: [{ name: "TypeScript", note: "Typed code across the interface, the API and the database layer" }, { name: "JavaScript", note: "Interactive web products, APIs and browser experiences" }, { name: "SQL", note: "Postgres and MySQL schemas, migrations and row-level security policies" }, { name: "HTML / CSS", note: "Semantic structure, responsive layouts and custom visual systems" }] },
-  { group: "Frontend", items: [{ name: "React", note: "Product interfaces, dashboards and reusable component systems" }, { name: "Next.js (App Router)", note: "Server and client components, API routes, middleware and SEO metadata" }, { name: "Tailwind CSS / shadcn/ui", note: "Consistent responsive foundations with room for a specific visual voice" }, { name: "Zustand / TanStack Query", note: "Client state for carts and sessions; cached, typed server data" }, { name: "Vite / CSS Modules", note: "Fast builds and hand-written styles when a design needs its own vocabulary" }] },
-  { group: "Mobile", items: [{ name: "React Native / Expo", note: "One TypeScript codebase for the OpinionMarket iOS and Android app, with Expo Router" }, { name: "EAS Build & Updates", note: "Store builds, App Store and Google Play submission, and over-the-air fixes on release channels" }, { name: "Native features", note: "Apple sign-in, secure storage, camera and document upload, in-app payment pages and share cards" }] },
-  { group: "Backend & data", items: [{ name: "Node.js / Express", note: "API servers, Next.js route handlers and scheduled jobs" }, { name: "tRPC", note: "End-to-end typed APIs from the database to React hooks" }, { name: "Supabase / Postgres", note: "Auth, row-level security, realtime subscriptions and storage" }, { name: "MySQL / Drizzle ORM", note: "Typed schemas and checked-in migrations" }, { name: "Payments & webhooks", note: "Paystack, Flutterwave and OPay, verified on the server and reconciled from webhooks" }, { name: "Redis", note: "Caching and shared state behind a live trading API" }] },
-  { group: "Delivery & AI", items: [{ name: "Git / GitHub", note: "Versioned work, collaboration and a readable project history" }, { name: "Vercel", note: "Preview-first deployment and a short path from build to live URL" }, { name: "Testing", note: "Vitest and Node test suites for business logic and access rules" }, { name: "AI integrations", note: "LLM features with guardrails placed inside real product workflows" }] },
-];
-
-export const profile = {
-  paragraphs: [
-    "I'm a full-stack and mobile developer based in Lagos. I work on the part of a product people see, like the screen, the flow and the brand, and on the systems underneath that keep it working.",
-    "Since November 2026 I've been a developer at OpinionMarket, a Nigerian prediction market. I built its iOS and Android app on my own, and I'm the top contributor to its website and API. Before that, and alongside it, I've built products for events, restaurants, Lagos transport, commerce and AI tools. I like work with real users and real constraints.",
-    "On the web I build with React, Next.js, TypeScript and Tailwind CSS. On mobile I use React Native and Expo. On the backend I work with Node and Express, Postgres with Drizzle or Supabase, Redis, tRPC, and payment providers and their webhooks.",
-  ],
-  seeking: "I'm open to full-stack, frontend or mobile roles, remote or in Lagos, on a team that treats careful design and solid engineering as equally important.",
+export const intro = {
+  lede: "I build web and mobile apps end to end: the screens people tap, the API behind them, and the release that puts them on the web, the App Store and Google Play.",
+  statement:
+    "Most of what I build is for Lagos. People order food, buy tickets for tonight, save with their ajo circle, find the right danfo and trade on what happens next. When the network drops halfway through, the app still has to work.",
 };
 
 export type Experience = {
   company: string;
-  org?: string;
-  url?: string;
+  employer: string;
   role: string;
   period: string;
   location: string;
   summary: string;
+  links: { label: string; href: string; note: string }[];
   figures: { value: string; label: string }[];
-  highlights: { area: string; body: string }[];
+  work: { title: string; body: string }[];
   stack: string[];
 };
 
-export const experience: Experience[] = [
+export const experience: Experience = {
+  company: "OpinionMarket",
+  employer: "dPay.ng",
+  role: "Full-Stack Developer",
+  period: "November 2026 to now",
+  location: "Lagos, full-time",
+  summary:
+    "OpinionMarket is a Nigerian prediction market: people trade on the outcome of real events in sports, politics and entertainment. I work across the whole product, including the website, the admin tools, the Node API and the iOS and Android app.",
+  links: [
+    { label: "opinionmarket.ng", href: "https://www.opinionmarket.ng", note: "The live product" },
+    { label: "Market Floor prototype", href: "https://opinionmarket-landing.vercel.app", note: "The front-end prototype I built before joining" },
+  ],
+  figures: [
+    { value: "600+", label: "commits across the web, mobile and API code" },
+    { value: "3", label: "platforms I ship to: the web, iOS and Android" },
+    { value: "#1", label: "contributor to both the website and the API" },
+  ],
+  work: [
+    {
+      title: "The mobile app",
+      body: "I built the iOS and Android app myself in React Native and Expo. It has Privy and Apple sign-in, deposits that hand you back to the app, account deletion with a 30-day grace period, and the reporting and blocking tools the app stores ask for. Fixes go out over the air with Expo Updates, on separate production and preview channels.",
+    },
+    {
+      title: "Challenge",
+      body: "I designed and built Challenge, the head-to-head mode, across web, mobile and server. You can challenge a friend on any market, take an open challenge, join a group pool that splits the pot, ask for a rematch and share the result card. Free credit is checked so one phone, device, bank account or ID can only claim it once.",
+    },
+    {
+      title: "The API",
+      body: "On the Express, Postgres and Drizzle API I added OPay deposits next to Flutterwave, idempotency keys, per-user rate limits, a job that clears stuck deposits, tests for the pricing engine and the security fixes we made before launch.",
+    },
+    {
+      title: "Admin and operations",
+      body: "The team runs the business from tools I built: KYC review with report counts, staff roles for markets, customer care and finance, referral tracking, pinned featured markets and a finance and growth report that compares each period with the one before.",
+    },
+  ],
+  stack: ["React Native", "Expo", "Next.js", "TypeScript", "Node.js", "Express", "PostgreSQL", "Drizzle ORM", "Redis", "Privy", "TanStack Query"],
+};
+
+export const capabilities = [
   {
-    company: "OpinionMarket",
-    org: "DPAY Nigeria",
-    url: "https://opinionmarket.ng",
-    role: "Full-Stack & Mobile Developer",
-    period: "Nov 2026 — Present",
-    location: "Lagos",
-    summary: "OpinionMarket is a Nigerian prediction market where people trade on the outcomes of real events in sports, politics and entertainment. I work on the whole product: the website, the admin panel, the Node API, and the iOS and Android app, which I built on my own.",
-    figures: [
-      { value: "580+", label: "commits across web, mobile and API repositories" },
-      { value: "Solo", label: "author of the iOS and Android app" },
-      { value: "#1", label: "contributor to the website and the API" },
-    ],
-    highlights: [
-      { area: "Mobile app", body: "Built the iOS and Android app alone in React Native and Expo. It has sign-in through Privy and Apple, deposits that return you to the app, account deletion with a 30-day grace period, and the comment reporting and blocking the app stores require. Fixes ship over the air through Expo Updates, on separate production and preview channels." },
-      { area: "Challenge", body: "Designed and built Challenge, the head-to-head feature, across web, mobile and server. Players challenge a friend on any market, take open challenges, join group pools that split the pot, ask for rematches and share result cards. Free credit has checks that stop the same phone, device, bank account or ID from claiming it twice." },
-      { area: "API", body: "Top contributor to the Express, Postgres and Drizzle API. I added OPay deposits next to Flutterwave, idempotency keys, per-user rate limits, a checker that clears stuck deposits, unit tests for the pricing engine, and the security fixes made before launch." },
-      { area: "Admin & operations", body: "Built the admin tools the team runs the business on: KYC review with report counts, staff roles for markets, customer care and finance, referral tracking, featured-market pinning, and a finance and growth report that compares each period with the one before." },
-      { area: "Website", body: "Shipped the Next.js website's market feed with closing-soon filters, a sports board with team logos, referral and identity-verification screens, light mode, and a fix for a featured slideshow that made iPhone Safari run out of memory." },
-      { area: "OpinionMarket World", body: "Building the international version on my own. Players anywhere take 1v1 challenges on crypto prices and sports, and winnings settle in USDT." },
-    ],
-    stack: ["React Native", "Expo", "Next.js", "TypeScript", "Node.js", "Express", "PostgreSQL", "Drizzle ORM", "Redis", "Privy", "TanStack Query", "Flutterwave", "OPay"],
+    area: "Web",
+    summary: "Fast, accessible interfaces that hold up on a mid-range phone and a slow network.",
+    tools: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite", "three.js and WebGPU", "PWA and offline"],
   },
+  {
+    area: "Mobile",
+    summary: "One TypeScript codebase for iOS and Android, through review and into both stores.",
+    tools: ["React Native", "Expo Router", "EAS Build and Submit", "Expo Updates", "Apple sign-in", "Secure storage"],
+  },
+  {
+    area: "Backend",
+    summary: "APIs and data models where the server, not the browser, decides what is true.",
+    tools: ["Node.js", "Express", "PostgreSQL", "Neon", "Supabase", "Drizzle", "tRPC", "Redis"],
+  },
+  {
+    area: "Payments and delivery",
+    summary: "Money verified on the server, webhooks reconciled and releases you can roll back.",
+    tools: ["Paystack", "Flutterwave", "OPay", "Webhooks", "Vercel", "GitHub Actions", "Vitest and Playwright"],
+  },
+];
+
+export const principles = [
+  { rule: "Make the first screen useful.", note: "Someone should know what the product is and what to do next before any animation finishes." },
+  { rule: "Build for the phone people actually own.", note: "I start from a mid-range Android on a patchy network, then scale up." },
+  { rule: "The server decides.", note: "Prices, payments and permissions are checked where a modified client cannot change them." },
+  { rule: "A failure should say what to do next.", note: "Empty, offline and error states are screens too, and they get the same care." },
+];
+
+export const about = [
+  "I'm Emmanuel, a full-stack and mobile app developer in Lagos. I work on both halves of a product: the interface and brand people see, and the systems underneath that keep it honest.",
+  "By day I work full-time on OpinionMarket at dPay.ng. Outside that I build my own products for events, restaurants, transport, savings circles and commerce, and I write each one up below: the problem, the decisions and what each decision cost.",
 ];

@@ -1,0 +1,279 @@
+/* Danfo yellow, with the black bands every Lagos minibus carries. */
+.index {
+  overflow-x: clip;
+  position: relative;
+  background: var(--danfo);
+  color: var(--on-danfo);
+}
+
+.stripes {
+  height: clamp(1.25rem, 2.4vw, 2rem);
+  background:
+    linear-gradient(
+      var(--on-danfo) 0 34%,
+      transparent 34% 66%,
+      var(--on-danfo) 66% 100%
+    );
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: clamp(4.5rem, 9vw, 8rem) var(--gutter) 0;
+}
+
+.title {
+  font-size: var(--t-h1);
+  --wdth-to: 70;
+}
+
+.intro {
+  max-width: 46ch;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  font-weight: 380;
+  color: var(--on-danfo-muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) 1.5rem;
+}
+
+.filters button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem 0.55rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--on-danfo);
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: var(--t-small);
+  font-variation-settings: "wdth" 104;
+  transition:
+    background-color 0.25s linear,
+    color 0.25s linear;
+}
+
+.filters button span {
+  font-weight: 500;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.filters button:hover {
+  background: rgba(11, 21, 38, 0.08);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--on-danfo);
+  color: var(--danfo);
+}
+
+.filters button:focus-visible {
+  outline-color: var(--on-danfo);
+}
+
+.list {
+  padding-inline: var(--gutter);
+  border-top: 2px solid var(--on-danfo);
+  margin-inline: var(--gutter);
+  padding: 0;
+}
+
+.item {
+  border-bottom: 1px solid var(--line-danfo);
+}
+
+.row {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding: 1.35rem 0 1.25rem;
+  transition: padding 0.5s var(--ease-out);
+}
+
+.row:focus-visible {
+  outline-color: var(--on-danfo);
+  outline-offset: -2px;
+}
+
+.name {
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 4.25rem);
+  --wdth: 64;
+  line-height: 0.9;
+  transition: --wdth 0.7s var(--ease-out);
+}
+
+.tagline {
+  font-size: var(--t-body);
+  line-height: 1.4;
+  max-width: 44ch;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  font-size: var(--t-small);
+  color: var(--on-danfo-muted);
+}
+
+.stack {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flags {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.flag {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 110;
+  color: var(--on-danfo);
+}
+
+.flag::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.1em;
+}
+
+.more {
+  display: grid;
+  gap: 0.5rem;
+  padding: 2.5rem var(--gutter) clamp(4.5rem, 9vw, 7rem);
+  font-size: var(--t-small);
+  color: var(--on-danfo-muted);
+}
+
+.more a {
+  color: var(--on-danfo);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
+}
+
+.more ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* Floating preview that follows the pointer over the list. */
+.preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 22rem;
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s linear,
+    visibility 0s linear 0.3s;
+}
+
+.preview[data-on][data-ready] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s linear;
+}
+
+.previewCard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--night);
+  box-shadow: 0 30px 60px -20px rgba(11, 21, 38, 0.6);
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path 0.55s var(--ease-out);
+}
+
+.previewCard[data-active] {
+  clip-path: inset(0 0 0 0);
+  z-index: 1;
+}
+
+.previewCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.previewType {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  color: var(--headlight);
+  background:
+    radial-gradient(80% 70% at 20% 10%, rgba(245, 197, 24, 0.28), transparent 70%),
+    var(--night);
+  font-size: var(--t-small);
+}
+
+.previewType :global(.display) {
+  font-size: 2.75rem;
+  --wdth: 64;
+  color: var(--danfo);
+}
+
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    align-items: end;
+  }
+
+  .intro {
+    justify-self: end;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .name {
+    grid-row: span 2;
+  }
+
+  .meta {
+    grid-column: 2;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    padding-left: 1.25rem;
+  }
+
+  .row:hover .name {
+    --wdth: 112;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .preview {
+    display: none;
+  }
+}

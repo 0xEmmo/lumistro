@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects, getProject } from "@/content/projects";
+import { projects, getProject, kindSingular } from "@/content/projects";
 import styles from "./case.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -15,9 +16,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-
   return {
-    title: `${project.name} — ${project.tagline}`,
+    title: `${project.name}: ${project.tagline}`,
     description: project.summary,
     openGraph: { title: project.name, description: project.summary },
   };
@@ -32,160 +32,143 @@ export default async function CaseStudy({ params }: Params) {
   const next = projects[(position + 1) % projects.length];
 
   return (
-    <article className="shell">
-      <nav className={styles.breadcrumb}>
-        <Link href="/#work" className={styles.back}>
-          <span aria-hidden="true">←</span> Work index
-        </Link>
-        <span className="label">
-          Sheet {project.index} / {String(projects.length).padStart(2, "0")}
-        </span>
-      </nav>
-      <div className="ticks" aria-hidden="true" />
+    <ViewTransition
+      enter={{ "nav-forward": "expose-in", "nav-back": "expose-in", default: "none" }}
+      exit={{ "nav-forward": "expose-out", "nav-back": "expose-out", default: "none" }}
+      default="none"
+    >
+      <article className={styles.case}>
+        <header className={styles.header}>
+          <Link href="/#index" transitionTypes={["nav-back"]} className={styles.back}>
+            All work
+          </Link>
+          <p className={styles.kind}>
+            {kindSingular[project.kind]}, {project.year}
+          </p>
+          <h1 className={`display ${styles.title}`} data-stretch="">
+            {project.name}
+          </h1>
+          <p className={styles.tagline}>{project.tagline}</p>
+        </header>
 
-      <header className={styles.header}>
-        <p className={styles.category}>
-          <span className={styles.index}>{project.index}</span>
-          {project.category}
-        </p>
-        <h1 className={`serif ${styles.title}`}>{project.name}</h1>
-        <p className={styles.tagline}>{project.tagline}</p>
-        <p className={styles.summary}>{project.summary}</p>
-
-        <dl className={styles.metaBar}>
-          <div>
-            <dt className="label">Year</dt>
-            <dd>{project.year}</dd>
-          </div>
-          <div>
-            <dt className="label">Role</dt>
-            <dd>{project.role}</dd>
-          </div>
-          <div className={styles.metaWide}>
-            <dt className="label">Stack</dt>
-            <dd>{project.stack.join(" · ")}</dd>
-          </div>
-        </dl>
-
-        {(project.links.live || project.links.repo || project.links.note) && (
-          <div className={styles.links}>
-            {project.links.live && (
-              <a href={project.links.live} target="_blank" rel="noreferrer" className={styles.linkPrimary}>
-                Open live site <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {project.links.repo && (
-              <a href={project.links.repo} target="_blank" rel="noreferrer" className={styles.linkSecondary}>
-                Source <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {project.links.note && <p className={styles.linkNote}>{project.links.note}</p>}
-          </div>
-        )}
-      </header>
-
-      {project.image && (
-        <figure className={styles.plate}>
-          <div className={styles.plateFrame}>
-            <Image
-              src={project.image.src}
-              width={project.image.width}
-              height={project.image.height}
-              alt={project.image.alt}
-              sizes="(min-width: 1200px) 1100px, 100vw"
-            />
-          </div>
-          <figcaption className={styles.plateCaption}>
-            <span className="label">Plate</span>
-            {project.image.caption}
-          </figcaption>
-        </figure>
-      )}
-
-      <section className={styles.block} data-reveal="pending">
-        <div className={styles.blockHead}>
-          <span className="label">A — The problem</span>
-          <span className={styles.rule} aria-hidden="true" />
-        </div>
-        <p className={`serif ${styles.problem}`}>{project.problem}</p>
-      </section>
-
-      <section className={styles.block} data-reveal="pending">
-        <div className={styles.blockHead}>
-          <span className="label">B — What it does</span>
-          <span className={styles.rule} aria-hidden="true" />
-        </div>
-        <ul className={styles.brief}>
-          {project.brief.map((item, i) => (
-            <li key={i}>
-              <span className={styles.briefIndex}>{String(i + 1).padStart(2, "0")}</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={styles.block} data-reveal="pending">
-        <div className={styles.blockHead}>
-          <span className="label">C — Decisions &amp; trade-offs</span>
-          <span className={styles.rule} aria-hidden="true" />
-        </div>
-        <ol className={styles.decisions}>
-          {project.decisions.map((decision, i) => (
-            <li key={decision.title} className={styles.decision} data-reveal="pending">
-              <span className={styles.decisionId}>D-{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h2 className={`serif ${styles.decisionTitle}`}>{decision.title}</h2>
-                <p className={styles.decisionBody}>{decision.body}</p>
-                <p className={styles.tradeoff}>
-                  <span className={styles.tradeoffLabel}>Trade-off</span>
-                  {decision.tradeoff}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className={styles.block} data-reveal="pending">
-        <div className={styles.blockHead}>
-          <span className="label">D — Outcome</span>
-          <span className={styles.rule} aria-hidden="true" />
-        </div>
-        <div className={styles.outcomes}>
-          {project.outcomes.map((o) => (
-            <div key={o.label} className={styles.outcome}>
-              <span className={`serif ${styles.outcomeValue}`}>{o.value}</span>
-              <span className={styles.outcomeLabel}>{o.label}</span>
+        <div className={styles.intro}>
+          <p className={styles.summary}>{project.summary}</p>
+          <dl className={styles.facts}>
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
             </div>
-          ))}
+            <div>
+              <dt>Category</dt>
+              <dd>{project.category}</dd>
+            </div>
+            <div className={styles.factWide}>
+              <dt>Built with</dt>
+              <dd>{project.stack.join(", ")}</dd>
+            </div>
+          </dl>
+          {(project.links.live || project.links.repo || project.links.note) && (
+            <div className={styles.links}>
+              {project.links.live && (
+                <a href={project.links.live} target="_blank" rel="noreferrer" className={styles.primary} data-cursor="Visit">
+                  Open the live site
+                </a>
+              )}
+              {project.links.repo && (
+                <a href={project.links.repo} target="_blank" rel="noreferrer" className={styles.secondary}>
+                  Read the code
+                </a>
+              )}
+              {project.links.note && <p className={styles.note}>{project.links.note}</p>}
+            </div>
+          )}
         </div>
-      </section>
 
-      <section className={styles.block} data-reveal="pending">
-        <div className={styles.blockHead}>
-          <span className="label">E — Known limits</span>
-          <span className={styles.rule} aria-hidden="true" />
-        </div>
-        <ul className={styles.limits}>
-          {project.limits.map((limit, i) => (
-            <li key={i}>{limit}</li>
-          ))}
-        </ul>
-      </section>
+        {project.image && (
+          <figure className={styles.plate}>
+            <ViewTransition name={`shot-${project.slug}`} share="shot" default="none">
+              <div className={styles.plateInner}>
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  sizes="(min-width: 1200px) 88vw, 100vw"
+                  priority
+                />
+              </div>
+            </ViewTransition>
+            <figcaption>{project.image.caption}</figcaption>
+          </figure>
+        )}
 
-      <nav className={styles.next}>
-        <Link href={`/work/${next.slug}`} className={styles.nextLink}>
-          <span className="label">Next — sheet {next.index}</span>
-          <span className={`serif ${styles.nextName}`}>
-            {next.name}
-            <span className={styles.nextArrow} aria-hidden="true">
-              →
-            </span>
-          </span>
+        <section className={styles.block} aria-labelledby="problem">
+          <h2 id="problem" className={styles.blockTitle}>
+            The problem
+          </h2>
+          <p className={styles.problem}>{project.problem}</p>
+        </section>
+
+        <section className={styles.block} aria-labelledby="does">
+          <h2 id="does" className={styles.blockTitle}>
+            What it does
+          </h2>
+          <ul className={styles.brief}>
+            {project.brief.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.block} aria-labelledby="decisions">
+          <h2 id="decisions" className={styles.blockTitle}>
+            Decisions
+          </h2>
+          <ol className={styles.decisions}>
+            {project.decisions.map((d) => (
+              <li key={d.title} className={styles.decision}>
+                <h3 className={styles.decisionTitle}>{d.title}</h3>
+                <p>{d.body}</p>
+                <p className={styles.cost}>
+                  <span>What it cost</span>
+                  {d.tradeoff}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.block} aria-labelledby="results">
+          <h2 id="results" className={styles.blockTitle}>
+            Results
+          </h2>
+          <dl className={styles.outcomes}>
+            {project.outcomes.map((o) => (
+              <div key={o.label}>
+                <dt className="display">{o.value}</dt>
+                <dd>{o.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className={styles.block} aria-labelledby="limits">
+          <h2 id="limits" className={styles.blockTitle}>
+            Limits
+          </h2>
+          <ul className={styles.limits}>
+            {project.limits.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </section>
+
+        <Link href={`/work/${next.slug}`} transitionTypes={["nav-forward"]} className={styles.next} data-cursor="Next">
+          <span className={styles.nextLabel}>Next project</span>
+          <span className={`display ${styles.nextName}`}>{next.name}</span>
           <span className={styles.nextTagline}>{next.tagline}</span>
         </Link>
-      </nav>
-    </article>
+      </article>
+    </ViewTransition>
   );
 }

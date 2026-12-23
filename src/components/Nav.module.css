@@ -1,0 +1,147 @@
+/* The bar inverts whatever is beneath it, so it reads on night, on danfo
+   yellow and over screenshots without changing colour by hand. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 120;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-inline: var(--gutter);
+  color: #f4eedc;
+  mix-blend-mode: difference;
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-variation-settings: "wdth" 112;
+  font-weight: 560;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.links {
+  display: none;
+  gap: 1.75rem;
+  margin-left: auto;
+}
+
+.link {
+  position: relative;
+  padding-block: 0.4rem;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.time {
+  display: none;
+  font-weight: 420;
+  min-width: 7.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.menuButton {
+  margin-left: auto;
+  padding: 0.5rem 0;
+  font-weight: 600;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--nav-h) + 2rem) var(--gutter) 2rem;
+  background: var(--night-deep);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheetLinks {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.sheetLink {
+  font-size: clamp(3.25rem, 17vw, 7rem);
+  --wdth: 70;
+  color: var(--headlight);
+  animation: sheet-in 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+.sheetLink:active {
+  color: var(--danfo);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    --wdth: 140;
+  }
+}
+
+.sheetFoot {
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--t-small);
+  color: var(--fog);
+}
+
+.sheetFoot a {
+  color: var(--danfo);
+  font-size: var(--t-lead);
+}
+
+@media (min-width: 900px) {
+  .links,
+  .time {
+    display: flex;
+  }
+
+  .menuButton,
+  .sheet {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetLink {
+    animation: none;
+  }
+}

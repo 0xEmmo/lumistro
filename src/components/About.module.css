@@ -1,0 +1,128 @@
+.about {
+  overflow-x: clip;
+  padding: clamp(5rem, 11vw, 10rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+  background: var(--night);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-bottom: clamp(4rem, 9vw, 8rem);
+}
+
+.title {
+  font-size: var(--t-h1);
+  --wdth-to: 70;
+}
+
+.bio {
+  max-width: 40ch;
+}
+
+.bio p {
+  color: rgba(244, 238, 220, 0.8);
+  margin-bottom: 1.25rem;
+}
+
+.first {
+  font-size: var(--t-h3);
+  line-height: 1.35;
+  font-weight: 330;
+  color: var(--headlight) !important;
+}
+
+.subhead {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: var(--t-lead);
+  font-variation-settings: "wdth" 90;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 0.5rem;
+}
+
+.rules {
+  margin-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+
+.rules ul {
+  display: grid;
+}
+
+.rules li {
+  display: grid;
+  gap: 0.4rem 3rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.rule {
+  font-size: var(--t-h3);
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.note {
+  max-width: 48ch;
+  color: var(--fog);
+}
+
+.capGrid {
+  display: grid;
+  gap: 0;
+}
+
+.cap {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.area {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  --wdth: 76;
+  color: var(--danfo);
+}
+
+.capSummary {
+  max-width: 32ch;
+  color: rgba(244, 238, 220, 0.82);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  margin-top: 0.25rem;
+  font-size: var(--t-small);
+  color: var(--fog);
+}
+
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .rules li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .capGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .cap {
+    border-bottom: 0;
+    padding-top: 1.5rem;
+  }
+
+  .tools {
+    flex-direction: column;
+  }
+}

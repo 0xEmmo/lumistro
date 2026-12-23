@@ -1,0 +1,67 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s linear;
+  will-change: transform;
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--danfo);
+  box-shadow:
+    0 0 14px 2px rgba(245, 197, 24, 0.55),
+    0 0 40px 6px rgba(245, 197, 24, 0.18);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.45s var(--ease-out),
+    height 0.45s var(--ease-out),
+    background-color 0.3s linear,
+    box-shadow 0.45s var(--ease-out);
+}
+
+.cursor[data-state="link"]::before {
+  width: 36px;
+  height: 36px;
+  background: rgba(245, 197, 24, 0.16);
+  box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.7);
+}
+
+.cursor[data-state="label"]::before {
+  width: 92px;
+  height: 92px;
+  box-shadow: 0 0 60px 10px rgba(245, 197, 24, 0.3);
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  font-variation-settings: "wdth" 115;
+  color: var(--on-danfo);
+}
+
+:global(.has-cursor) body,
+:global(.has-cursor) a,
+:global(.has-cursor) button {
+  cursor: none;
+}

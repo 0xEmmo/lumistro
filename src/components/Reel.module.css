@@ -1,0 +1,199 @@
+.reel {
+  overflow-x: clip;
+  position: relative;
+  background: var(--night-deep);
+  padding-top: clamp(5rem, 10vw, 9rem);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-inline: var(--gutter);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.title {
+  font-size: var(--t-h1);
+  --wdth-to: 70;
+}
+
+.intro {
+  max-width: 46ch;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  font-weight: 340;
+  color: var(--fog);
+}
+
+/* The roll. */
+.viewport {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.strip {
+  position: relative;
+  width: max-content;
+  padding: 2.4rem 0;
+  background-color: #120d06;
+  /* Sprocket holes along both edges, looking through to the night. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Crect x='8' y='3' width='14' height='10' rx='2.5' fill='%23070e1a'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Crect x='8' y='3' width='14' height='10' rx='2.5' fill='%23070e1a'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position:
+    0 0.35rem,
+    0 calc(100% - 0.35rem);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 197, 24, 0.08),
+    inset 0 -1px 0 rgba(245, 197, 24, 0.08);
+}
+
+.counter {
+  position: sticky;
+  left: var(--gutter);
+  display: inline-block;
+  margin: 0 0 1rem var(--gutter);
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-variation-settings: "wdth" 120;
+  color: rgba(245, 197, 24, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter span {
+  color: var(--danfo);
+  font-weight: 700;
+}
+
+.track {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+
+.frame {
+  flex: 0 0 auto;
+  width: min(84vw, 30rem);
+  scroll-snap-align: center;
+}
+
+.link {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Edge printing, the way it is exposed onto real negatives. */
+.edge {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-variation-settings: "wdth" 130;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(232, 163, 58, 0.78);
+}
+
+.arrowGlyph {
+  margin-inline: 0.35em;
+  font-size: 0.8em;
+}
+
+.plate {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #000;
+}
+
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition:
+    filter 1.6s var(--ease-out),
+    transform 1.1s var(--ease-out);
+}
+
+.link:hover .plate img,
+.link:focus-visible .plate img {
+  transform: scale(1.035);
+}
+
+.caption {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.9rem;
+}
+
+.name {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  --wdth: 72;
+  color: var(--headlight);
+  transition: --wdth 0.6s var(--ease-out), color 0.3s linear;
+}
+
+.link:hover .name,
+.link:focus-visible .name {
+  --wdth: 100;
+  color: var(--danfo);
+}
+
+.tagline {
+  max-width: 38ch;
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: rgba(244, 238, 220, 0.82);
+}
+
+.kind {
+  font-size: var(--t-small);
+  color: var(--fog-dim);
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .viewport {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+
+  .viewport {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .counter {
+    margin: 0 0 1rem var(--gutter);
+  }
+
+  .strip {
+    will-change: transform;
+  }
+
+  .frame {
+    width: clamp(30rem, 46vw, 54rem);
+  }
+
+  .track {
+    padding-right: 24vw;
+  }
+}

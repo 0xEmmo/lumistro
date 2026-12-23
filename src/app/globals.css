@@ -1,121 +1,121 @@
 /* ---------------------------------------------------------------------------
-   Design tokens
-   Two themes: "paper" (drafting paper, default) and "blueprint" (dark).
+   Long Exposure
+   A night photograph of Lagos traffic: lagoon-blue dark, headlight white,
+   danfo yellow, and a taillight red that only ever appears as moving light.
    --------------------------------------------------------------------------- */
+
+@property --wdth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 100;
+}
 
 :root {
-  --paper: #ece8df;
-  --paper-raised: #f3f0e9;
-  --ink: #16181c;
-  --ink-muted: #676d75;
-  --ink-faint: #9aa0a7;
-  --line: rgba(22, 24, 28, 0.16);
-  --line-strong: rgba(22, 24, 28, 0.42);
-  --grid: rgba(22, 24, 28, 0.055);
-  --accent: #b23a17;
-  --accent-soft: rgba(178, 58, 23, 0.1);
-  --selection: rgba(178, 58, 23, 0.18);
+  --night: #0b1526;
+  --night-deep: #070e1a;
+  --harbour: #13213a;
+  --headlight: #f4eedc;
+  --fog: #94a1b8;
+  --fog-dim: #5f6d86;
+  --danfo: #f5c518;
+  --danfo-deep: #e0b00b;
+  --tail: #ff4a3d;
+  --on-danfo: #0b1526;
+  --on-danfo-muted: rgba(11, 21, 38, 0.66);
 
-  --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --rail: 0px;
-  --measure: 62ch;
+  --line: rgba(244, 238, 220, 0.14);
+  --line-strong: rgba(244, 238, 220, 0.32);
+  --line-danfo: rgba(11, 21, 38, 0.22);
 
-  --step-micro: 0.6875rem;
-  --step-small: 0.8125rem;
-  --step-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
-  --step-lead: clamp(1.0625rem, 1rem + 0.45vw, 1.3125rem);
-  --step-h3: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
-  --step-h2: clamp(1.75rem, 1.4rem + 1.8vw, 3rem);
-  --step-display: clamp(2.5rem, 1.4rem + 5.4vw, 6.25rem);
+  --font-display: var(--font-anybody), "Arial Narrow", sans-serif;
+  --font-text: var(--font-literata), Georgia, serif;
 
-  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
-  --dur: 480ms;
+  /* Scale: 12 · 14 · 17 · 21 · 28 · 40 · 64 · display, fluid at the top end */
+  --t-micro: 0.75rem;
+  --t-small: 0.875rem;
+  --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --t-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --t-h3: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  --t-h2: clamp(2.25rem, 1.3rem + 4vw, 4.75rem);
+  --t-h1: clamp(3rem, 1.4rem + 7vw, 8.5rem);
+  --t-display: clamp(3.5rem, 0.8rem + 12vw, 14rem);
 
-  color-scheme: light;
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --measure: 64ch;
+  --nav-h: 4.25rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
-
-[data-theme="blueprint"] {
-  --paper: #0a141d;
-  --paper-raised: #0e1b26;
-  --ink: #dbe6ee;
-  --ink-muted: #8298a8;
-  --ink-faint: #5d7284;
-  --line: rgba(150, 196, 226, 0.2);
-  --line-strong: rgba(150, 196, 226, 0.48);
-  --grid: rgba(130, 185, 225, 0.075);
-  --accent: #ff6a3d;
-  --accent-soft: rgba(255, 106, 61, 0.14);
-  --selection: rgba(255, 106, 61, 0.24);
-
-  color-scheme: dark;
-}
-
-/* ---------------------------------------------------------------------------
-   Base
-   --------------------------------------------------------------------------- */
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-* {
   margin: 0;
   padding: 0;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  background: var(--night);
+  color-scheme: dark;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: var(--step-body);
+  min-height: 100svh;
+  background: var(--night);
+  color: var(--headlight);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  font-optical-sizing: auto;
   line-height: 1.6;
-  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  transition: background-color 300ms var(--ease), color 300ms var(--ease);
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-/* The drafting grid. Sits under everything, never intercepts a pointer. */
-body::before {
+/* Film grain: the one texture on the page, kept faint. */
+body::after {
   content: "";
   position: fixed;
-  inset: 0;
-  z-index: 0;
+  inset: -50%;
+  z-index: 90;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 88px 88px;
-  transition: opacity 300ms var(--ease);
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(4) infinite;
 }
 
-html[data-grid="off"] body::before {
-  opacity: 0;
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
 }
 
-::selection {
-  background: var(--selection);
+img,
+canvas,
+svg,
+video {
+  display: block;
+  max-width: 100%;
 }
 
 a {
@@ -127,111 +127,219 @@ button {
   font: inherit;
   color: inherit;
   background: none;
-  border: none;
+  border: 0;
   cursor: pointer;
 }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--danfo);
+  color: var(--on-danfo);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--danfo);
   outline-offset: 3px;
-}
-
-h1,
-h2,
-h3 {
-  font-weight: 400;
-  text-wrap: balance;
-}
-
-/* ---------------------------------------------------------------------------
-   Primitives
-   --------------------------------------------------------------------------- */
-
-.shell {
-  position: relative;
-  z-index: 1;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding-inline: var(--gutter);
-}
-
-/* Small uppercase mono label — the voice of every annotation on the site. */
-.label {
-  font-size: var(--step-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--ink-muted);
-}
-
-.serif {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
-}
-
-.accent {
-  color: var(--accent);
-}
-
-.rule {
-  height: 1px;
-  background: var(--line);
-  border: 0;
-}
-
-/* Ruler edge: real measurement ticks drawn with a gradient, not an image. */
-.ticks {
-  height: 9px;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--line-strong) 0 1px,
-    transparent 1px 16px
-  );
-  opacity: 0.55;
+  border-radius: 2px;
 }
 
 .skip {
-  position: absolute;
-  left: -9999px;
-  top: 0;
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  background: var(--danfo);
+  color: var(--on-danfo);
+  font-family: var(--font-display);
+  font-weight: 700;
+  transform: translateY(-200%);
 }
 
-.skip:focus {
-  left: var(--gutter);
-  top: 0.5rem;
-  z-index: 100;
-  background: var(--paper-raised);
-  border: 1px solid var(--line-strong);
-  padding: 0.5rem 0.875rem;
-  font-size: var(--step-small);
-}
-
-/* Scroll-triggered reveal. The hiding rule only applies once the observer is
-   live, so the page reads correctly if JavaScript never runs. */
-html[data-reveal-ready] [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 700ms var(--ease) var(--reveal-delay, 0ms),
-    transform 700ms var(--ease) var(--reveal-delay, 0ms);
-}
-
-html[data-reveal-ready] [data-reveal="shown"] {
-  opacity: 1;
+.skip:focus-visible {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-reveal-ready] [data-reveal] {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Shared type
+   --------------------------------------------------------------------------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth);
+  --wdth: 78;
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+/* A heading that resolves like a streak of light: wide and blurred, then sharp. */
+.motion [data-stretch] {
+  --wdth: 150;
+  opacity: 0.001;
+  filter: blur(10px);
+  letter-spacing: 0.04em;
+  transition:
+    --wdth 1.4s var(--ease-out),
+    letter-spacing 1.4s var(--ease-out),
+    filter 1s var(--ease-out),
+    opacity 0.6s linear;
+}
+
+.motion [data-stretch="in"] {
+  --wdth: var(--wdth-to, 78);
+  opacity: 1;
+  filter: blur(0);
+  letter-spacing: -0.015em;
+}
+
+.shell {
+  padding-inline: var(--gutter);
+}
+
+/* Underline that draws from the left, used on text links. */
+.ink-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out);
+  padding-bottom: 0.1em;
+}
+
+.ink-link:hover,
+.ink-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* An image that develops from a negative into a print. */
+.motion [data-develop] {
+  filter: invert(1) hue-rotate(180deg) saturate(0.4) brightness(0.9) contrast(1.1);
+  transition: filter 1.6s var(--ease-out);
+}
+
+.motion [data-develop="in"] {
+  filter: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Route transitions: a page leaves like a closing shutter and the next one
+   arrives over-exposed, then settles.
+   --------------------------------------------------------------------------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.expose-out) {
+  animation: 260ms var(--ease-in-out) both shutter-out;
+}
+
+::view-transition-new(.expose-in) {
+  animation: 700ms var(--ease-out) 160ms both exposure-in;
+}
+
+::view-transition-group(.shot) {
+  animation-duration: 650ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(site-nav) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-nav) {
+  display: none;
+}
+
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+@keyframes shutter-out {
+  to {
+    opacity: 0;
+    filter: brightness(0.4) blur(4px);
+    transform: scale(0.985);
+  }
+}
+
+@keyframes exposure-in {
+  from {
+    opacity: 0;
+    filter: brightness(2.6) blur(8px);
+  }
+  45% {
     opacity: 1;
-    transform: none;
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1) blur(0);
+  }
+}
+
+/* Rows entering and leaving when the filter changes. */
+::view-transition-old(.row-out) {
+  animation: 200ms ease-in both row-out;
+}
+
+::view-transition-new(.row-in) {
+  animation: 420ms var(--ease-out) 120ms both row-in;
+}
+
+::view-transition-group(.row-move) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes row-out {
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+
+  .motion [data-stretch],
+  .motion [data-develop] {
+    transition: none;
+    --wdth: var(--wdth-to, 78);
+    opacity: 1;
+    filter: none;
+    letter-spacing: -0.015em;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
