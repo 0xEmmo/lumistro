@@ -1,0 +1,118 @@
+.wrap {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.title {
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 5.2rem);
+  margin-top: 0.6rem;
+  max-width: 12ch;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.list {
+  list-style: none;
+}
+
+.row,
+.rowOn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  text-align: left;
+  min-height: 72px;
+  padding: 0.85rem 0.9rem;
+  border-top: 1px solid var(--line-dark);
+  transition:
+    background-color 220ms var(--ease),
+    color 220ms var(--ease),
+    transform 220ms var(--ease);
+}
+
+.row span,
+.rowOn span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step-micro);
+  color: var(--signal);
+}
+
+.row strong,
+.rowOn strong {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: clamp(1.6rem, 1.1rem + 2.4vw, 3.2rem);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.rowOn {
+  background: var(--bone);
+  color: var(--ink);
+  transform: translateX(6px);
+}
+
+.rowOn span {
+  color: var(--signal-deep);
+}
+
+.card {
+  position: relative;
+  min-height: 280px;
+}
+
+.layer,
+.layerTwo,
+.cardBody {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-dark);
+}
+
+.layer {
+  transform: rotate(-4deg) translate(-10px, 12px);
+  background: #1b1915;
+}
+
+.layerTwo {
+  transform: rotate(3deg) translate(12px, 8px);
+  background: #241f1a;
+}
+
+.cardBody {
+  position: relative;
+  background: #141210;
+  padding: 1.4rem;
+  display: grid;
+  align-content: end;
+  gap: 0.7rem;
+  transform: rotate(-1.2deg);
+}
+
+.cardTitle {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+}
+
+.proof {
+  color: var(--lamp);
+  font-size: var(--step-small);
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .card {
+    min-height: 360px;
+  }
+}

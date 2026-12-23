@@ -1,0 +1,80 @@
+.fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 1rem;
+  background: var(--signal);
+  color: #fff7f2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: var(--step-micro);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(9, 8, 7, 0.72);
+  display: grid;
+  place-items: start center;
+  padding: 12vh 1rem 1rem;
+}
+
+.panel {
+  width: min(640px, 100%);
+  background: var(--bone);
+  color: var(--ink);
+  border: 1px solid #d8ccb4;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.panel input {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-bottom: 1px solid #d8ccb4;
+  background: transparent;
+  padding: 0 1rem;
+  color: var(--ink);
+}
+
+.panel ul {
+  list-style: none;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.panel li button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #eadfcd;
+}
+
+.panel em {
+  font-style: normal;
+  color: #6d6558;
+  font-size: var(--step-small);
+}
+
+.close {
+  width: 100%;
+  min-height: 46px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: var(--step-micro);
+}
+
+@media (min-width: 900px) {
+  .fab {
+    display: none;
+  }
+}

@@ -1,55 +1,30 @@
 .footer {
   position: relative;
   z-index: 1;
-  border-top: 1px solid var(--line-strong);
-  margin-top: clamp(3rem, 7vw, 6rem);
-  padding-bottom: 2.5rem;
+  background: var(--obsidian);
+  color: var(--bone);
+  border-top: 1px solid var(--line-dark);
+  padding: 2rem 0 5.5rem;
 }
 
 .inner {
-  display: grid;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-}
-
-.signature {
-  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
-  margin-bottom: 0.5rem;
-}
-
-.specs {
-  display: grid;
-  gap: 0;
-}
-
-.specRow {
-  display: grid;
-  gap: 0.25rem;
-  padding-block: 0.65rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.specValue {
-  font-size: var(--step-small);
-  color: var(--ink-muted);
-}
-
-.baseline {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.5rem;
+}
+
+.name {
+  font-size: 2rem;
+}
+
+.meta {
+  color: var(--muted-on-dark);
+  font-size: var(--step-small);
 }
 
 @media (min-width: 900px) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    align-items: start;
-  }
-
-  .specRow {
-    grid-template-columns: 10rem 1fr;
-    gap: 1rem;
-    align-items: baseline;
+  .footer {
+    padding-bottom: 2rem;
   }
 }

@@ -17,14 +17,13 @@ export default function CopyEmail({ email }: { email: string }) {
       await navigator.clipboard.writeText(email);
       setCopied(true);
     } catch {
-      // Clipboard can be blocked by permissions; the mailto link still works.
       setCopied(false);
     }
   };
 
   return (
     <button type="button" onClick={copy} className={styles.copy}>
-      {copied ? "Copied" : "Copy address"}
+      {copied ? "Copied" : "Copy email"}
     </button>
   );
 }

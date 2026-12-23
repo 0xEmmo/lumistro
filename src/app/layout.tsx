@@ -1,25 +1,38 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { Anton, Fraunces, IBM_Plex_Mono, Outfit } from "next/font/google";
 import { site, statement } from "@/content/site";
 import Masthead from "@/components/Masthead";
 import Colophon from "@/components/Colophon";
-import ScrollRule from "@/components/ScrollRule";
-import CoordReadout from "@/components/CoordReadout";
+import CommandPalette from "@/components/CommandPalette";
 import RevealEngine from "@/components/RevealEngine";
 import "./globals.css";
 
-const mono = IBM_Plex_Mono({
+const display = Anton({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-mono",
+  weight: "400",
+  variable: "--font-display",
   display: "swap",
 });
 
-const serif = Newsreader({
+const serif = Fraunces({
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-serif",
+  display: "swap",
+});
+
+const sans = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -33,8 +46,9 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.links.github }],
   keywords: [
     "Emmanuel Balogun",
-    "frontend engineer",
-    "full-stack engineer",
+    "Lumistro",
+    "full-stack developer",
+    "mobile app developer",
     "React",
     "TypeScript",
     "Next.js",
@@ -46,28 +60,18 @@ export const metadata: Metadata = {
     locale: "en_NG",
     title: `${site.name} — ${site.role}`,
     description: statement.headline,
-    siteName: site.name,
+    siteName: site.studio,
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@lumistro",
     title: `${site.name} — ${site.role}`,
     description: statement.headline,
   },
-  // No `robots` key on purpose. Indexing is already the default without one,
-  // and declaring it here made every route inherit "index, follow" — including
-  // the 404, which then shipped a tag contradicting Next's own noindex.
 };
 
-/** Applies the stored theme before first paint so the page never flashes. */
-const themeScript = `
+const bootScript = `
 (function(){
   try {
-    var t = localStorage.getItem('theme');
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'blueprint' : 'paper';
-    document.documentElement.setAttribute('data-theme', t);
-    if (localStorage.getItem('grid') === 'off') document.documentElement.setAttribute('data-grid', 'off');
-    // Arm the reveal animation before first paint, so nothing flashes in and back out.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.setAttribute('data-reveal-ready', '');
     }
@@ -77,9 +81,9 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="paper" className={`${mono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
         <a className="skip" href="#main">
@@ -88,8 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Masthead />
         <main id="main">{children}</main>
         <Colophon />
-        <ScrollRule />
-        <CoordReadout />
+        <CommandPalette />
         <RevealEngine />
       </body>
     </html>

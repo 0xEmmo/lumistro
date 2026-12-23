@@ -1,0 +1,436 @@
+.bench {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.head {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.title {
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem);
+  margin: 0.6rem 0 1rem;
+}
+
+.lede {
+  max-width: 52ch;
+  color: #5e574c;
+}
+
+.stage {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.rail {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.railBtn,
+.railOn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-light);
+  font-size: var(--step-small);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.railBtn span,
+.railOn span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step-micro);
+  color: var(--signal);
+}
+
+.railOn {
+  background: var(--ink);
+  color: var(--bone);
+  border-color: var(--ink);
+}
+
+.instrumentCol {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+}
+
+.viewToggle {
+  display: inline-flex;
+  border: 1px solid var(--line-light);
+}
+
+.viewBtn,
+.viewOn {
+  min-height: 42px;
+  padding: 0 1rem;
+  font-size: var(--step-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.viewOn {
+  background: var(--signal);
+  color: #fff;
+}
+
+.hand,
+.desk {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: width 420ms var(--spring);
+}
+
+.hand .bezel {
+  width: min(100%, 360px);
+  border-radius: 36px;
+  padding: 12px 12px 18px;
+}
+
+.desk .bezel {
+  width: min(100%, 860px);
+  border-radius: 18px;
+  padding: 10px;
+}
+
+.bezel {
+  background: #161410;
+  box-shadow: 0 30px 80px rgba(20, 18, 16, 0.22);
+  transition:
+    width 420ms var(--spring),
+    border-radius 420ms var(--spring);
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #b3a894;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.55rem 0.55rem;
+}
+
+.status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.screen {
+  background: #f7f4ee;
+  color: #141210;
+  min-height: 520px;
+  max-height: 640px;
+  overflow: auto;
+  border-radius: 22px;
+}
+
+.desk .screen {
+  min-height: 460px;
+  border-radius: 10px;
+}
+
+.preview,
+.previewFallback {
+  min-height: 100%;
+}
+
+.preview img {
+  width: 100%;
+  height: auto;
+}
+
+.previewFallback {
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: center;
+  min-height: 420px;
+}
+
+.specs {
+  border-top: 1px solid var(--line-light);
+  padding-top: 1.25rem;
+}
+
+.specName {
+  font-size: var(--step-h3);
+  margin: 0.4rem 0;
+}
+
+.specTag {
+  color: #5e574c;
+  margin-bottom: 1rem;
+}
+
+.stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.stack li {
+  border: 1px solid var(--line-light);
+  padding: 0.25rem 0.55rem;
+  font-size: var(--step-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.specLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.specLinks a {
+  border-bottom: 1px solid currentColor;
+  font-size: var(--step-small);
+}
+
+.appHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.9rem 0.9rem 0.6rem;
+}
+
+.appName {
+  font-weight: 600;
+}
+
+.appMeta,
+.appLink {
+  font-size: 0.72rem;
+  color: #6d6558;
+}
+
+.appLink {
+  border-bottom: 1px solid currentColor;
+}
+
+.board,
+.market {
+  display: grid;
+  gap: 0.7rem;
+  padding-bottom: 1rem;
+}
+
+.pair {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0.9rem;
+}
+
+.pair label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6d6558;
+}
+
+.pair select,
+.marketTools input {
+  min-height: 42px;
+  border: 1px solid #ddd4c4;
+  background: #fff;
+  padding: 0 0.7rem;
+  color: #141210;
+}
+
+.chips,
+.marketTools,
+.sides,
+.optionTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+}
+
+.chip,
+.chipOn,
+.option,
+.optionOn,
+.yes,
+.no,
+.yesOn,
+.noOn {
+  min-height: 36px;
+  padding: 0 0.7rem;
+  border: 1px solid #ddd4c4;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.chipOn,
+.optionOn {
+  background: #141210;
+  color: #f1eadc;
+  border-color: #141210;
+}
+
+.find {
+  margin: 0 0.9rem;
+  min-height: 44px;
+  background: #0a66ff;
+  color: white;
+  font-weight: 600;
+}
+
+.market .find {
+  background: #163d2c;
+  color: #b7f36b;
+}
+
+.empty,
+.error,
+.receipt {
+  padding: 0 0.9rem;
+  font-size: 0.82rem;
+  color: #5e574c;
+}
+
+.error {
+  color: #c4332a;
+}
+
+.results {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.option,
+.optionOn {
+  display: grid;
+  text-align: left;
+  min-height: 52px;
+  padding: 0.45rem 0.7rem;
+}
+
+.legs {
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+  padding: 0 0.9rem;
+}
+
+.legs li {
+  border-top: 1px solid #e6dcc8;
+  padding-top: 0.6rem;
+  font-size: 0.82rem;
+}
+
+.legMode {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.callout {
+  color: #c4280e;
+  font-weight: 600;
+}
+
+.marketTools input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.marketList {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+}
+
+.marketRow,
+.marketOn {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid #ddd4c4;
+  background: #fff;
+}
+
+.marketOn {
+  border-color: #163d2c;
+  box-shadow: inset 3px 0 0 #163d2c;
+}
+
+.marketRow span,
+.marketOn span,
+.marketRow em,
+.marketOn em {
+  font-size: 0.7rem;
+  color: #6d6558;
+  font-style: normal;
+}
+
+.chart {
+  display: flex;
+  align-items: end;
+  gap: 0.3rem;
+  height: 72px;
+  padding: 0 0.9rem;
+}
+
+.chart i {
+  flex: 1;
+  background: #1f8a4c;
+  border-radius: 3px 3px 0 0;
+}
+
+.ticket {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ticketTitle {
+  padding: 0 0.9rem;
+  font-weight: 600;
+}
+
+.yesOn {
+  background: #1f8a4c;
+  color: white;
+  border-color: #1f8a4c;
+}
+
+.noOn {
+  background: #c4332a;
+  color: white;
+  border-color: #c4332a;
+}
+
+@media (min-width: 980px) {
+  .stage {
+    grid-template-columns: 200px minmax(0, 1fr) 240px;
+    align-items: start;
+  }
+
+  .rail {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .railBtn,
+  .railOn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
