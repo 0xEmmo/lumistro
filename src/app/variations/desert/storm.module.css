@@ -1,0 +1,102 @@
+/* L3 (sky): the storm zones and the storm veil. */
+
+/*
+ * Scroll zones between Experience and Work (stormA) and between Work and Contact (stormB). At 180svh a zone covers the
+ * whole viewport for its middle (enter-to-leave progress 0.36-0.64): the storm engulfs the camera inside that window
+ * (storm.ts), so neither neighbour's content is on screen while the view is gone.
+ */
+.zone {
+  height: 180svh;
+}
+
+/* The veil: fixed over the page and under the letterbox. --storm (0..1) is written by StormVeil. */
+.veil {
+  --storm: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.veil[data-on="false"] {
+  display: none;
+}
+
+.dust,
+.streaks,
+.grain {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* A dusty vignette: the frame's edges choke first. */
+.dust {
+  inset: 0;
+  background: radial-gradient(125% 95% at 50% 46%, rgb(120 74 40 / 0) 0%, rgb(92 56 30 / 0.5) 62%, rgb(48 28 16 / 0.92) 100%);
+  opacity: calc(var(--storm) * 0.55);
+}
+
+/* Without WebGL the veil is the storm: a warm wall of dust over the painted desert. */
+.veil[data-mode="css"] .dust {
+  background:
+    radial-gradient(120% 90% at 74% 36%, rgb(238 196 138 / 0.9) 0%, rgb(196 136 82 / 0) 55%),
+    linear-gradient(176deg, #c99560 0%, #a96d3f 48%, #6f4428 100%);
+  opacity: calc(var(--storm) * 0.97);
+}
+
+/* Grit streaks racing down-left with the wind: thin lines cut into dashes by a mask, one mask period per loop. */
+.streaks {
+  inset: -30%;
+  background:
+    repeating-linear-gradient(172deg, transparent 0 9px, rgb(255 228 186 / 0.55) 9px 10px, transparent 10px 23px),
+    repeating-linear-gradient(172deg, transparent 0 31px, rgb(255 236 204 / 0.35) 31px 32px, transparent 32px 57px);
+  mask-image: repeating-linear-gradient(82deg, #000 0 46px, transparent 46px 140px);
+  opacity: calc(var(--storm) * 0.42);
+  animation: dd-storm-streaks 0.34s linear infinite;
+}
+
+/* Film grain from an inline noise filter, jittered a few times a second. */
+.grain {
+  inset: -60px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.7 0 0 0 0 0.5 0 0 0 1.1 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  background-size: 180px 180px;
+  opacity: calc(var(--storm) * 0.3);
+  mix-blend-mode: overlay;
+  animation: dd-storm-grain 0.42s steps(1) infinite;
+}
+
+@keyframes dd-storm-streaks {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-138.6px, 19.5px, 0);
+  }
+}
+
+@keyframes dd-storm-grain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-38px, 21px, 0);
+  }
+  50% {
+    transform: translate3d(27px, -33px, 0);
+  }
+  75% {
+    transform: translate3d(-15px, -9px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaks {
+    display: none;
+  }
+
+  .grain {
+    animation: none;
+  }
+}

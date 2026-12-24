@@ -1,28 +1,5 @@
 import * as THREE from "three";
 
-/** Uniforms every material in the scene shares, so light, sky and fog stay in step. */
-export function createShared() {
-  return {
-    uTime: { value: 0 },
-    uSunDir: { value: new THREE.Vector3(0, 0.15, -1).normalize() },
-    uSunH: { value: new THREE.Vector2(0, -1) },
-    uSunTan: { value: 0.15 },
-    uSunCol: { value: new THREE.Color(5, 3.6, 2.3) },
-    uSkyAmb: { value: new THREE.Color(0.2, 0.22, 0.26) },
-    uBounce: { value: new THREE.Color(0.3, 0.18, 0.1) },
-    uHorizon: { value: new THREE.Color("#e8cfa6") },
-    uZenith: { value: new THREE.Color("#6f7f8a") },
-    uGlow: { value: new THREE.Color("#f7c48a") },
-    uBelt: { value: new THREE.Color("#c9a3a0") },
-    uFogDensity: { value: 0.00112 },
-    uWind1: { value: new THREE.Vector2(0.94, 0.34).normalize() },
-    uWind2: { value: new THREE.Vector2(0.94, 0.34).normalize() },
-    uWind3: { value: new THREE.Vector2(0.94, 0.34).normalize() },
-    uSpiceBoost: { value: 0 },
-  };
-}
-export type Shared = ReturnType<typeof createShared>;
-
 /* ------------------------------------------------------------------ GLSL */
 
 export const NOISE_GLSL = /* glsl */ `
@@ -46,7 +23,10 @@ float fbm2(vec2 p) {
 }
 `;
 
-/** Sky gradient, sun halo and the fog that dissolves the horizon into it. */
+/**
+ * Sky gradient, sun halo and the fog that dissolves the horizon into it. Every scene material includes this and
+ * spreads ctx.atmosphere.uniforms into its own, so light, sky and fog stay in step (see core/atmosphere.ts).
+ */
 export const SKY_GLSL = /* glsl */ `
 uniform vec3 uSunDir;
 uniform vec3 uSunCol;
@@ -55,6 +35,10 @@ uniform vec3 uZenith;
 uniform vec3 uGlow;
 uniform vec3 uBelt;
 uniform float uFogDensity;
+uniform vec3 uFogColor;
+uniform float uFogTint;
+uniform float uTrance;
+uniform float uTimeOfDay;
 
 vec3 skyColor(vec3 dir) {
   float h = max(dir.y, 0.0);
@@ -78,6 +62,16 @@ vec3 hazeColor(vec3 dir) {
 
 float fogFactor(float d) {
   return 1.0 - exp(-pow(d * uFogDensity, 1.25));
+}
+
+// What solid things fade into with distance: the sky in that direction, tinted toward uFogColor by uFogTint.
+vec3 skyFog(vec3 dir) {
+  return mix(skyColor(dir), uFogColor, uFogTint);
+}
+
+// The same without the sun's tight halo, for things between the viewer and the sun.
+vec3 hazeFog(vec3 dir) {
+  return mix(hazeColor(dir), uFogColor, uFogTint);
 }
 `;
 
@@ -196,3 +190,11 @@ export const smoothstep = (a: number, b: number, x: number) => {
 };
 export const clamp = (x: number, a: number, b: number) => Math.min(Math.max(x, a), b);
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const smootherstep = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+export const DEG = Math.PI / 180;
+export const rand = (a: number, b: number) => a + Math.random() * (b - a);
+/** Particles per frame for a rate per second, with the remainder rounded at random. */
+export const perFrame = (rate: number, dt: number) => {
+  const n = rate * dt;
+  return Math.floor(n) + (Math.random() < n % 1 ? 1 : 0);
+};

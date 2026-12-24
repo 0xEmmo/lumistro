@@ -3,21 +3,22 @@
 import { useEffect, useRef } from "react";
 import { DesertScene } from "./_scene/DesertScene";
 import { bus } from "./_scene/bus";
+import type { SceneData } from "./_scene/core/types";
 import styles from "./desert.module.css";
 
 /** The fixed WebGL desert behind the page, with a painted fallback underneath it. */
-export default function Scene() {
+export default function Scene({ data }: { data: SceneData }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const scene = DesertScene.create(canvas);
+    const scene = DesertScene.create(canvas, data);
     if (!scene) bus.mode.set("fallback");
     return () => {
       scene?.dispose();
     };
-  }, []);
+  }, [data]);
 
   return (
     <div className={styles.stage} aria-hidden="true">

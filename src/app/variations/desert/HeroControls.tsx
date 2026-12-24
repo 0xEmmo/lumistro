@@ -1,7 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { bus, useChannel, type WormPhase } from "./_scene/bus";
+import { bus, useChannel } from "./_scene/bus";
+import HuntHint from "./HuntHint";
+import SoundControl from "./SoundControl";
 import styles from "./desert.module.css";
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";
@@ -11,19 +13,13 @@ function subscribeReduced(cb: () => void) {
   return () => mq.removeEventListener("change", cb);
 }
 
-const STATUS: Record<WormPhase, string> = {
-  idle: "",
-  thumping: "Thumper planted. The rhythm carries through the sand.",
-  sign: "Worm sign. Watch the ridge moving in from the right.",
-  erupting: "The worm breaks the surface and takes the thumper.",
-  settling: "It dives back under. The spice is glowing.",
-};
-
-/** The thumper prompt, the keyboard route to the same moment, and the sound switch. */
+/**
+ * The thumper prompt, the keyboard route to the same moment, and the sound switch (L1). What happens next is told by
+ * the film captions (Captions.tsx), which are also the live status for screen readers.
+ */
 export default function HeroControls() {
   const phase = useChannel(bus.phase, "idle");
   const mode = useChannel(bus.mode, "loading");
-  const sound = useChannel(bus.sound, true);
   const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => false);
   if (mode !== "webgl" || reduced) return null;
   const busy = phase !== "idle";
@@ -34,22 +30,13 @@ export default function HeroControls() {
         <span className={styles.fine}>Click the sand to plant a thumper.</span>
         <span className={styles.coarse}>Tap the sand to plant a thumper.</span>
       </p>
+      <HuntHint />
       <div className={styles.controlRow}>
         <button type="button" className={styles.call} onClick={() => bus.call.set(bus.call.value + 1)} disabled={busy}>
           {busy ? "The worm is coming" : "Call the worm"}
         </button>
-        <button type="button" className={styles.sound} aria-pressed={sound} onClick={() => bus.sound.set(!sound)}>
-          <span className={styles.soundBars} data-on={sound} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          Sound {sound ? "on" : "off"}
-        </button>
+        <SoundControl placement="hero" />
       </div>
-      <p className={styles.statusLine} aria-live="polite">
-        {STATUS[phase]}
-      </p>
     </div>
   );
 }

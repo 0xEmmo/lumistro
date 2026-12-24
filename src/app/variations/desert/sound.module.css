@@ -1,0 +1,164 @@
+/* L6 (score): the sound switches. The hero switch reuses .sound and .soundBars from desert.module.css. */
+
+/* "Sound off" in the hero switch: the state word sits a word space after the label. */
+.state {
+  margin-left: -6px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+/* The dock: fixed top right, under the header row (the nav in the hero, Ride / List in the work). */
+.dock {
+  position: fixed;
+  z-index: 8;
+  top: calc(max(12px, env(safe-area-inset-top)) + 64px);
+  right: max(var(--gutter, 16px), env(safe-area-inset-right));
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease 0.25s,
+    transform 0.35s ease 0.25s,
+    visibility 0s linear 0.25s;
+}
+
+.dock[data-hidden="true"] {
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+.button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--bone, #f3e7d3);
+  font: 600 13px/1 var(--body, system-ui);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:focus-visible {
+  outline: none;
+}
+
+.orb {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(243 231 211 / 0.45);
+  background: rgb(var(--veil, 24 15 9) / 0.42);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  transition: border-color 0.25s ease;
+}
+
+.button[aria-pressed="true"] .orb {
+  border-color: rgb(255 122 26 / 0.75);
+}
+
+.button:focus-visible .orb {
+  outline: 2px solid var(--blue, #4fb8ff);
+  outline-offset: 4px;
+}
+
+/* A speaker: waves when on, a cross when off. */
+.glyph {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.speaker {
+  fill: currentColor;
+  fill-opacity: 0.18;
+}
+
+.wave,
+.mute {
+  transition: opacity 0.25s ease;
+}
+
+.glyph[data-on="false"] .wave,
+.glyph[data-on="true"] .mute {
+  opacity: 0;
+}
+
+.glyph[data-on="true"] .far {
+  animation: swell 1.8s ease-in-out infinite;
+}
+
+@keyframes swell {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The state, beside the button on hover and keyboard focus. Out of flow: the hit area stays the circle. */
+.label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 2px;
+  background: rgb(var(--veil, 24 15 9) / 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+
+.button:focus-visible .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (hover: hover) {
+  .button:hover .orb {
+    border-color: rgb(79 184 255 / 0.85);
+  }
+
+  .button:hover .label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (hover: none) {
+  .label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock[data-hidden="true"] {
+    transform: none;
+  }
+
+  .glyph[data-on="true"] .far {
+    animation: none;
+  }
+}

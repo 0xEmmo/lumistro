@@ -1,0 +1,17 @@
+/* L4 (spice): sand-blasted section headings. The text shows between two soft fronts the effect moves across it. */
+
+.heading {
+  position: relative;
+}
+
+.heading[data-sand-fx] {
+  --sand-mask: linear-gradient(
+    90deg,
+    transparent calc(var(--sand-lo, -9999px) - var(--sand-soft, 16px)),
+    #000 calc(var(--sand-lo, -9999px) + var(--sand-soft, 16px)),
+    #000 calc(var(--sand-hi, 9999px) - var(--sand-soft, 16px)),
+    transparent calc(var(--sand-hi, 9999px) + var(--sand-soft, 16px))
+  );
+  -webkit-mask-image: var(--sand-mask);
+  mask-image: var(--sand-mask);
+}

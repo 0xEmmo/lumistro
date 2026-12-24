@@ -1,27 +1,40 @@
 import Image from "next/image";
 import { experience, intro, site } from "@/content/site";
-import { featuredProjects } from "@/content/projects";
 import Scene from "./Scene";
 import HeroControls from "./HeroControls";
-import SandImage from "./SandImage";
 import CopyEmail from "./CopyEmail";
 import TitleFade from "./TitleFade";
+import Letterbox from "./Letterbox";
+import Captions from "./Captions";
+import SwallowZone from "./SwallowZone";
+import StormZone from "./StormZone";
+import StormVeil from "./StormVeil";
+import SpiceVisionControl from "./SpiceVisionControl";
+import SandHeading from "./SandHeading";
+import SandNameOverlay from "./SandNameOverlay";
+import SoundControl from "./SoundControl";
+import WorkRide from "./WorkRide";
+import { buildSceneData } from "./sceneData";
 import { hanken, syncopate } from "./fonts";
 import styles from "./desert.module.css";
 
 const firstSentence = (s: string) => s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s;
-const shortStack = (stack: string[]) =>
-  stack
-    .slice(0, 3)
-    .map((s) => s.replace(/\s*\(.*?\)/g, ""))
-    .join(", ");
 
+/*
+ * Seven scroll zones, top to bottom, each marked data-section (see CONTRACT.md):
+ * hero · swallow · experience · stormA · work · stormB · contact.
+ * Lane-owned components fill the zones and the fixed overlays; this file is frozen after Phase A.
+ */
 export default function DesertPage() {
+  const data = buildSceneData();
   return (
     <div className={`${styles.root} ${syncopate.variable} ${hanken.variable}`} data-variation="desert">
-      <Scene />
+      <Scene data={data} />
+      <SandNameOverlay />
+      <StormVeil />
+      <Letterbox />
       <div className={styles.content}>
-        <section className={styles.hero} data-scene-stop="hero" aria-labelledby="dd-name">
+        <section className={styles.hero} data-section="hero" data-scene-stop="hero" aria-labelledby="dd-name">
           <header className={styles.bar} data-scene-avoid>
             <p className={styles.status}>{site.availability}</p>
             <nav className={styles.nav} aria-label="Sections">
@@ -32,7 +45,7 @@ export default function DesertPage() {
           </header>
 
           <TitleFade>
-            <h1 id="dd-name" className={styles.name} data-scene-avoid>
+            <h1 id="dd-name" className={styles.name} data-scene-avoid data-sand-name>
               <span>{site.firstName}</span>
               <span>{site.lastName}</span>
             </h1>
@@ -56,11 +69,19 @@ export default function DesertPage() {
           <HeroControls />
         </section>
 
-        <section id="experience" className={`${styles.section} ${styles.experience}`} data-scene-stop="experience" aria-labelledby="dd-exp">
+        <SwallowZone />
+
+        <section
+          id="experience"
+          className={`${styles.section} ${styles.experience}`}
+          data-section="experience"
+          data-scene-stop="experience"
+          aria-labelledby="dd-exp"
+        >
           <div className={styles.expText}>
-            <h2 id="dd-exp" className={styles.sectionTitle}>
+            <SandHeading id="dd-exp" className={styles.sectionTitle}>
               Experience
-            </h2>
+            </SandHeading>
             <p className={styles.expRole}>
               {experience.role}, {experience.company}
             </p>
@@ -116,50 +137,25 @@ export default function DesertPage() {
           </figure>
         </section>
 
-        <section id="work" className={`${styles.section} ${styles.work}`} data-scene-stop="work" aria-labelledby="dd-work">
-          <div className={styles.workHead}>
-            <h2 id="dd-work" className={styles.sectionTitle}>
-              Work
-            </h2>
-            <p>{intro.lede} Nine of the products I have shipped, each with a written case study.</p>
-          </div>
-          <ul className={styles.projects}>
-            {featuredProjects.map((p) => (
-              <li key={p.slug} className={styles.project}>
-                {p.image && (
-                  <SandImage
-                    src={p.image.src}
-                    alt={p.image.alt}
-                    width={p.image.width}
-                    height={p.image.height}
-                    sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 31vw"
-                  />
-                )}
-                <div>
-                  <h3 className={styles.projectName}>{p.name}</h3>
-                  <p className={styles.tagline}>{p.tagline}</p>
-                  <p className={styles.stack}>{shortStack(p.stack)}</p>
-                  <p className={styles.projectLinks}>
-                    <a className={styles.textLink} href={`/work/${p.slug}`}>
-                      Case study<span className={styles.srOnly}>: {p.name}</span>
-                    </a>
-                    {p.links.live && (
-                      <a className={styles.textLink} href={p.links.live} target="_blank" rel="noopener noreferrer">
-                        Live site<span className={styles.srOnly}>: {p.name}</span>
-                      </a>
-                    )}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <StormZone which="A" />
+
+        <section id="work" data-section="work" data-scene-stop="work" aria-labelledby="dd-work">
+          <WorkRide projects={data.projects} lede={`${intro.lede} Nine of the products I have shipped, each with a written case study.`} />
         </section>
 
-        <section id="contact" className={`${styles.section} ${styles.contact}`} data-scene-stop="contact" aria-labelledby="dd-contact">
+        <StormZone which="B" />
+
+        <section
+          id="contact"
+          className={`${styles.section} ${styles.contact}`}
+          data-section="contact"
+          data-scene-stop="contact"
+          aria-labelledby="dd-contact"
+        >
           <div className={styles.contactInner}>
-            <h2 id="dd-contact" className={styles.sectionTitle}>
+            <SandHeading id="dd-contact" className={styles.sectionTitle}>
               Contact
-            </h2>
+            </SandHeading>
             <p className={styles.contactLede}>{site.availability}. Email is the quickest way to reach me.</p>
             <a className={styles.email} href={`mailto:${site.email}`}>
               {site.email}
@@ -184,6 +180,9 @@ export default function DesertPage() {
           </div>
         </section>
       </div>
+      <Captions />
+      <SpiceVisionControl />
+      <SoundControl placement="dock" />
     </div>
   );
 }

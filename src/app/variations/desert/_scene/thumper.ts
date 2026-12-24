@@ -1,5 +1,7 @@
 import * as THREE from "three";
-import { SKY_GLSL, type Shared } from "./common";
+import { SKY_GLSL } from "./common";
+import type { AtmosphereUniforms } from "./core/atmosphere";
+import type { ViewUniforms } from "./core/types";
 
 const VERT = /* glsl */ `
 varying vec3 vWorld;
@@ -29,7 +31,7 @@ void main() {
   float spec = pow(max(dot(N, H), 0.0), 40.0);
   vec3 col = uColor * (uSunCol * ndl * 0.6 + uSkyAmb * 1.3) + uSunCol * spec * 0.25;
   col += uColor * uEmissive;
-  col = mix(col, skyColor(-V), fogFactor(dist));
+  col = mix(col, skyFog(-V), fogFactor(dist));
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -70,10 +72,10 @@ export class Thumper {
   plantedAt = 0;
   lastThump = -10;
 
-  constructor(shared: Shared) {
-    const metal = this.mat(shared, "#3b342e", 0);
-    const brass = this.mat(shared, "#8a6a42", 0);
-    this.beaconMat = this.mat(shared, "#ff7a1a", 2.5);
+  constructor(atmosphere: AtmosphereUniforms, view: ViewUniforms) {
+    const metal = this.mat(atmosphere, "#3b342e", 0);
+    const brass = this.mat(atmosphere, "#8a6a42", 0);
+    this.beaconMat = this.mat(atmosphere, "#ff7a1a", 2.5);
     const add = (geo: THREE.BufferGeometry, mat: THREE.ShaderMaterial, y: number, rot?: [number, number, number]) => {
       this.geos.push(geo);
       const m = new THREE.Mesh(geo, mat);
@@ -96,7 +98,7 @@ export class Thumper {
       this.group.add(m);
     }
     // A soft beacon glow, so the device reads as a point of light from a long way off.
-    this.glowUniforms = { uPxScale: { value: 500 }, uGlow: { value: 0 } };
+    this.glowUniforms = { uPxScale: view.uPxScale, uGlow: { value: 0 } };
     this.glowGeo = new THREE.BufferGeometry();
     this.glowGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 4.3, 0]), 3));
     this.glowMat = new THREE.ShaderMaterial({
@@ -117,10 +119,10 @@ export class Thumper {
     this.group.visible = false;
   }
 
-  private mat(shared: Shared, color: string, emissive: number) {
+  private mat(atmosphere: AtmosphereUniforms, color: string, emissive: number) {
     const m = new THREE.ShaderMaterial({
       uniforms: {
-        ...shared,
+        ...atmosphere,
         uColor: { value: new THREE.Color(color) },
         uEmissive: { value: emissive },
       },

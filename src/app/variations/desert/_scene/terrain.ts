@@ -1,5 +1,14 @@
 import * as THREE from "three";
-import { DUNE_GLSL, NOISE_GLSL, SKY_GLSL, type Shared } from "./common";
+import { DUNE_GLSL, NOISE_GLSL, SKY_GLSL } from "./common";
+import { GROUND_GLSL, type GroundService } from "./core/ground";
+import type { Atmosphere } from "./core/atmosphere";
+import type { QualityBudget } from "./core/types";
+
+/*
+ * The dune surface: a static grid, dense near the centre and sparse toward the horizon, displaced in the vertex
+ * shader by the analytic dunes (DUNE_GLSL), the worm sequence's analytic features (ground.features) and the stamped
+ * height field (ground.uniforms). The glow field is added as emissive light before the fog.
+ */
 
 /** Grid coordinates packed densely near the centre (sinh spacing), sparse toward the horizon. */
 function axis(n: number, R: number, k: number) {
@@ -61,6 +70,7 @@ float dynamicH(vec2 p, out float churn) {
 
 const VERT = /* glsl */ `
 attribute float aSpacing;
+uniform vec2 uGridOffset;
 varying vec3 vWorld;
 varying vec3 vNormal;
 varying float vShade;
@@ -68,8 +78,9 @@ varying float vChurn;
 ${NOISE_GLSL}
 ${DUNE_GLSL}
 ${DYNAMIC_GLSL}
+${GROUND_GLSL}
 void main() {
-  vec2 p = position.xz;
+  vec2 p = position.xz + uGridOffset;
   float shade = 0.0;
   float tmp = 0.0;
   float h = duneHeight(p, true, shade);
@@ -85,9 +96,12 @@ void main() {
   vChurn = churn;
   // Freshly churned sand is lifted out of the dune's shadow.
   shade *= 1.0 - clamp(abs(d0) * 0.25, 0.0, 1.0);
+  // The normal leaves out the stamped field: the fragment shader adds its slope at full resolution.
   vNormal = normalize(vec3(h - hx, e, h - hz));
+  float f0 = fieldAt(p).r;
+  shade *= 1.0 - clamp(abs(f0) * 0.5, 0.0, 1.0);
   vShade = shade;
-  vWorld = vec3(p.x, h, p.y);
+  vWorld = vec3(p.x, h + f0, p.y);
   gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0);
 }
 `;
@@ -108,6 +122,7 @@ varying float vShade;
 varying float vChurn;
 ${NOISE_GLSL}
 ${SKY_GLSL}
+${GROUND_GLSL}
 void main() {
   vec3 N = normalize(vNormal);
   vec3 toCam = cameraPosition - vWorld;
@@ -115,15 +130,28 @@ void main() {
   vec3 V = toCam / dist;
   vec3 L = uSunDir;
   vec2 p = vWorld.xz;
+  float churn = vChurn;
 
+  // Stamped sand: footprints, trenches, ridges, rings and craters, at the field's full resolution.
+  if (uFieldRect.w > 0.5) {
+    vec2 s = fieldSlope(p);
+    if (dot(s, s) > 0.0) {
+      vec2 b = -N.xz / max(N.y, 0.05);
+      N = normalize(vec3(-(b.x + s.x), 1.0, -(b.y + s.y)));
+    }
+    churn = max(churn, clamp(fieldAt(p).g, 0.0, 1.0));
+  }
+
+#if TERRAIN_DETAIL >= 1
   // Wind ripples, perpendicular to the wind, erased on steep slip faces.
   float steep = 1.0 - N.y;
-  float rip = (1.0 - smoothstep(25.0, 150.0, dist)) * (1.0 - smoothstep(0.18, 0.4, steep)) * (1.0 - vChurn);
+  float rip = (1.0 - smoothstep(25.0, 150.0, dist)) * (1.0 - smoothstep(0.18, 0.4, steep)) * (1.0 - churn);
   if (rip > 0.0) {
     float ph = dot(p, uWind1) * 4.6 + vnoise(p * 0.07) * 7.0 + vnoise(p * 0.45) * 1.4;
     float sl = cos(ph) + 0.35 * cos(ph * 2.0 + 0.6);
     N = normalize(N + vec3(uWind1.x, 0.0, uWind1.y) * sl * 0.32 * rip);
   }
+#endif
 
   // Pressure rings around the thumper.
   if (uThump.w > 0.5) {
@@ -148,7 +176,7 @@ void main() {
   alb *= 0.9 + 0.2 * n2;
   alb = mix(alb, uSandPale, smoothstep(0.55, 0.9, N.y) * smoothstep(8.0, 40.0, vWorld.y) * 0.3);
   // Freshly turned sand is darker and coarser.
-  alb *= 1.0 - 0.32 * vChurn * (0.7 + 0.6 * vnoise(p * 0.6));
+  alb *= 1.0 - 0.32 * churn * (0.7 + 0.6 * vnoise(p * 0.6));
 
   float light = 1.0 - vShade * 0.94;
   float ndl = max(dot(N, L), 0.0);
@@ -157,6 +185,7 @@ void main() {
   col += alb * amb;
   col += alb * uBounce * (0.5 - 0.5 * N.y);
 
+#if TERRAIN_DETAIL >= 2
   // Grains catching the sun.
   if (dist < 150.0) {
     vec2 cellP = p * 2.4;
@@ -175,21 +204,21 @@ void main() {
   // Backlit crests glow where the sun skims them.
   float rim = pow(1.0 - max(dot(N, V), 0.0), 4.0) * pow(max(dot(-V, L), 0.0), 2.0);
   col += uSunCol * rim * 0.12 * light;
+#endif
 
-  vec3 fogC = skyColor(-V);
-  col = mix(col, fogC, fogFactor(dist));
+  // Light written into the sand (spice vision text, decals).
+  col += glowAt(p);
+
+  col = mix(col, skyFog(-V), fogFactor(dist));
   gl_FragColor = vec4(col, 1.0);
 }
 `;
 
-export type Terrain = {
-  mesh: THREE.Mesh;
-  uniforms: Record<string, THREE.IUniform>;
-  dispose: () => void;
-};
+const GRID = { R: 2700, cx: -10, cz: -150 };
+const SHARPNESS: Record<QualityBudget["tier"], number> = { low: 4.2, medium: 4.4, high: 4.6, ultra: 4.8 };
 
-export function createTerrain(shared: Shared, opts: { n: number; R: number; k: number; cx: number; cz: number }): Terrain {
-  const { n, R, k, cx, cz } = opts;
+function buildGrid(n: number, k: number) {
+  const { R, cx, cz } = GRID;
   const ax = axis(n, R, k);
   const count = (n + 1) * (n + 1);
   const pos = new Float32Array(count * 3);
@@ -224,30 +253,63 @@ export function createTerrain(shared: Shared, opts: { n: number; R: number; k: n
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("aSpacing", new THREE.BufferAttribute(spacing, 1));
   geo.setIndex(new THREE.BufferAttribute(index, 1));
+  return geo;
+}
 
-  const uniforms: Record<string, THREE.IUniform> = {
-    ...shared,
-    uSign: { value: new THREE.Vector4(0, 0, 0, 0) },
-    uSignDir: { value: new THREE.Vector2(1, 0) },
-    uSignFrom: { value: new THREE.Vector2(0, 0) },
-    uMound: { value: new THREE.Vector4(0, 0, 10, 0) },
-    uHole: { value: new THREE.Vector4(0, 0, 10, 0) },
-    uHole2: { value: new THREE.Vector4(0, 0, 10, 0) },
-    uThump: { value: new THREE.Vector4(0, 0, -100, 0) },
-    uSandA: { value: new THREE.Color("#c47b40") },
-    uSandB: { value: new THREE.Color("#d8955a") },
-    uSandPale: { value: new THREE.Color("#ecc796") },
-    uShadowTint: { value: new THREE.Color("#3b3550") },
-  };
-  const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.frustumCulled = false;
-  return {
-    mesh,
-    uniforms,
-    dispose: () => {
-      geo.dispose();
-      mat.dispose();
-    },
-  };
+/** The dune mesh. Rebuilds its grid when the quality tier changes. */
+export class TerrainMesh {
+  readonly mesh: THREE.Mesh;
+  readonly material: THREE.ShaderMaterial;
+  /** Sand colours and the shadow tint (linear). Mutate in place. */
+  readonly colors: { sandA: THREE.Color; sandB: THREE.Color; sandPale: THREE.Color; shadowTint: THREE.Color };
+  /** World offset of the whole grid (default 0, 0). Prefer setCenter(). */
+  readonly gridOffset: THREE.Vector2;
+  private segments = 0;
+  private sharpness = 0;
+  private detail = -1;
+
+  constructor(atmosphere: Atmosphere, ground: GroundService, q: QualityBudget) {
+    const uniforms: Record<string, THREE.IUniform> = {
+      ...atmosphere.uniforms,
+      ...ground.features,
+      ...ground.uniforms,
+      uGridOffset: { value: new THREE.Vector2() },
+      uSandA: { value: new THREE.Color("#c47b40") },
+      uSandB: { value: new THREE.Color("#d8955a") },
+      uSandPale: { value: new THREE.Color("#ecc796") },
+      uShadowTint: { value: new THREE.Color("#3b3550") },
+    };
+    this.colors = { sandA: uniforms.uSandA.value, sandB: uniforms.uSandB.value, sandPale: uniforms.uSandPale.value, shadowTint: uniforms.uShadowTint.value };
+    this.gridOffset = uniforms.uGridOffset.value;
+    this.material = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, defines: { TERRAIN_DETAIL: 2 } });
+    this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
+    this.mesh.frustumCulled = false;
+    this.setQuality(q);
+  }
+
+  /** Move the grid's dense centre near world (x, z), snapped to 64 units so the sparse far grid does not swim. */
+  setCenter(x: number, z: number) {
+    this.gridOffset.set(Math.round((x - GRID.cx) / 64) * 64, Math.round((z - GRID.cz) / 64) * 64);
+  }
+
+  setQuality(q: QualityBudget) {
+    const k = SHARPNESS[q.tier];
+    if (q.terrainSegments !== this.segments || k !== this.sharpness) {
+      this.segments = q.terrainSegments;
+      this.sharpness = k;
+      const old = this.mesh.geometry;
+      this.mesh.geometry = buildGrid(this.segments, k);
+      old.dispose();
+    }
+    if (q.terrainDetail !== this.detail) {
+      this.detail = q.terrainDetail;
+      this.material.defines.TERRAIN_DETAIL = this.detail;
+      this.material.needsUpdate = true;
+    }
+  }
+
+  dispose() {
+    this.mesh.geometry.dispose();
+    this.material.dispose();
+  }
 }

@@ -1,0 +1,114 @@
+/* L2 (ground): the hunt hint in the hero controls, under the thumper prompt. */
+
+.hint {
+  max-width: 100%;
+  margin: 0;
+  color: var(--bone, #f3e7d3);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: right;
+  text-wrap: balance;
+  text-shadow: 0 1px 12px rgb(var(--veil, 24 15 9) / 0.8);
+  transition: opacity 0.5s ease;
+  animation: in 0.45s ease both;
+}
+
+.hint[data-hidden] {
+  opacity: 0;
+}
+
+.hint[data-phase="hunting"],
+.hint[data-phase="near"],
+.hint[data-phase="caught"] {
+  color: #ffd2a8;
+}
+
+.fine,
+.coarse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fine {
+    display: inline;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .coarse {
+    display: inline;
+  }
+}
+
+/* Three beats after the last word: dim at rest, pulsing while the rhythm builds and while it follows you. */
+.beats {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 9px;
+  vertical-align: 0.12em;
+}
+
+.beats i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.hint[data-phase="listening"] .beats i,
+.hint[data-phase="hunting"] .beats i,
+.hint[data-phase="near"] .beats i {
+  animation: beat 0.9s ease-in-out infinite;
+}
+
+.hint[data-phase="hunting"] .beats i,
+.hint[data-phase="near"] .beats i {
+  background: var(--spice, #ff7a1a);
+}
+
+.hint[data-phase="near"] .beats i {
+  animation-duration: 0.45s;
+}
+
+.beats i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.beats i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Phones: the hero controls are left-aligned and full width. */
+@media (max-width: 720px) {
+  .hint {
+    text-align: left;
+  }
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint,
+  .beats i {
+    animation: none !important;
+  }
+}

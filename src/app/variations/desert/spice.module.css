@@ -1,0 +1,273 @@
+/*
+ * L4 (spice): the spice vision hold control, a glass orb whose ring fills with the trance.
+ * Desktop: on the right edge, vertically centred, outside the text columns; its label slides out on hover only.
+ * Phones (<= 720px): the bottom-right corner, level with the review switcher (bottom left) and below the ride's docked
+ * panel; the sound dock sits top right. --dd-sound-dock (default 0) moves the orb in if a corner neighbour appears.
+ */
+
+.dock {
+  --trance: 0;
+  position: fixed;
+  z-index: 8;
+  top: 50%;
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hold {
+  --trance: 0;
+  position: relative;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--bone, #f3e7d3);
+  font: 600 13px/1 var(--body, system-ui);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hold:focus-visible {
+  outline: none;
+}
+
+.hold:focus-visible .orb {
+  outline: 2px solid var(--blue, #4fb8ff);
+  outline-offset: 5px;
+}
+
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(243 231 211 / 0.45);
+  background:
+    radial-gradient(circle at 50% 50%, rgb(79 184 255 / calc(var(--trance) * 0.55)), transparent 70%),
+    rgb(var(--veil, 24 15 9) / 0.42);
+  box-shadow:
+    0 6px 24px rgb(0 0 0 / 0.28),
+    0 0 calc(4px + var(--trance) * 34px) rgb(255 122 26 / calc(0.25 + var(--trance) * 0.5));
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hold:hover .orb {
+  border-color: rgb(79 184 255 / 0.85);
+}
+
+.hold[data-held="true"] .orb {
+  border-color: rgb(159 216 255 / 0.9);
+  transform: scale(0.94);
+}
+
+/* The trance, as a ring that fills clockwise. */
+.ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg, var(--spice, #ff7a1a) calc(var(--trance) * 360deg), rgb(243 231 211 / 0.12) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+
+.glyph {
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: color 0.3s ease;
+}
+
+.hold[data-held="true"] .glyph {
+  color: #a9dcff;
+}
+
+.pupil {
+  fill: currentColor;
+  stroke: none;
+}
+
+.mote {
+  fill: var(--spice, #ff7a1a);
+  stroke: none;
+  animation: drift 3.6s ease-in-out infinite;
+}
+
+.mote + .mote {
+  animation-delay: -1.8s;
+}
+
+@keyframes drift {
+  50% {
+    opacity: 0.35;
+    transform: translate(-1.5px, 1.5px);
+  }
+}
+
+/* The label rides out of the orb on hover, focus and hold, and once after the scene first appears (hero only).
+   It is positioned outside the button's box, so the invisible label never catches a press. */
+.label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 2px;
+  background: rgb(var(--veil, 24 15 9) / 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(10px, -50%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.hold:hover .label,
+.hold:focus-visible .label,
+.hold[data-held="true"] .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.dock[data-intro="true"][data-zone="hero"] .label {
+  animation: intro 6s 2.6s ease both;
+}
+
+@keyframes intro {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(10px, -50%);
+  }
+  8%,
+  86% {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.hint {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 2px;
+  display: none;
+  white-space: nowrap;
+  font: 500 12px/1 var(--body, system-ui);
+  color: rgb(243 231 211 / 0.78);
+  text-shadow: 0 1px 10px rgb(var(--veil, 24 15 9) / 0.9);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.hint kbd {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 3px 6px;
+  border: 1px solid rgb(243 231 211 / 0.4);
+  border-radius: 3px;
+  font: 600 11px/1 var(--body, system-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hint {
+    display: block;
+  }
+
+  .dock:hover .hint,
+  .dock:focus-within .hint {
+    opacity: 1;
+  }
+
+  .dock[data-intro="true"][data-zone="hero"]:not(:hover, :focus-within) .hint {
+    animation: hintIntro 6s 2.6s ease both;
+  }
+}
+
+@keyframes hintIntro {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  86% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .dock {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 9px);
+    right: calc(env(safe-area-inset-right, 0px) + 12px + var(--dd-sound-dock, 0px));
+    transform: none;
+  }
+
+  .orb {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ring {
+    inset: -5px;
+  }
+
+  /* Phones: the label stays the button's accessible name but is not drawn, so it never covers the hero buttons. */
+  .label,
+  .hold:hover .label,
+  .hold:focus-visible .label,
+  .hold[data-held="true"] .label {
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    opacity: 0;
+    transform: none;
+  }
+
+  .dock[data-intro="true"][data-zone="hero"] .label {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .label,
+  .glyph,
+  .hint {
+    transition: none;
+  }
+
+  .mote,
+  .dock[data-intro="true"][data-zone="hero"] .label,
+  .dock[data-intro="true"][data-zone="hero"] .hint {
+    animation: none;
+  }
+}

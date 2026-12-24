@@ -1,0 +1,89 @@
+/* L1 (cinema): the swallow zone, cinema bars and captions. */
+
+/*
+ * A scroll zone between the hero and Experience (#2). Its height is the swallow's scroll length: the sequence runs
+ * while it is pinned (height minus one viewport), with a pre-roll as the hero leaves.
+ */
+.swallowZone {
+  height: 280svh;
+}
+
+/* 2.39:1 bars. On tall screens a full 2.39 crop would bury the page, so the bars stop at 12% of the height each. */
+.letterbox {
+  --bar: min(max(0px, calc((100svh - 100vw / 2.39) / 2)), 12svh);
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.letterbox i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--bar);
+  background: #000;
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.letterbox i:first-child {
+  top: 0;
+  transform: translateY(-100%);
+}
+
+.letterbox i:last-child {
+  bottom: 0;
+  transform: translateY(100%);
+}
+
+.letterbox[data-on="true"] i {
+  transform: none;
+}
+
+/* Film subtitles: one centred line just above the bottom bar, in the page's sans. */
+.captions {
+  --bar: min(max(0px, calc((100svh - 100vw / 2.39) / 2)), 12svh);
+  position: fixed;
+  left: 50%;
+  bottom: max(30px, calc(var(--bar) + 18px));
+  z-index: 7;
+  width: max-content;
+  max-width: min(84vw, 46ch);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--body, ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(15px, 0.55vw + 11px, 21px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  color: var(--bone, #f3e7d3);
+  /* A soft pool of shade behind the line: captions sit over the scene, often over sunlit sand. */
+  padding: 0.5em 1.4em;
+  background: radial-gradient(closest-side, rgb(22 13 6 / 0.5), rgb(22 13 6 / 0.28) 62%, rgb(22 13 6 / 0) 100%);
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.95),
+    0 0 14px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.captions[data-on="true"] {
+  opacity: 1;
+}
+
+/* Phones: the hero controls fill the bottom of the screen, so the line sits under the top bar instead. */
+@media (max-width: 720px) {
+  .captions {
+    top: calc(var(--bar) + 14px);
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterbox i,
+  .captions {
+    transition: none;
+  }
+}
